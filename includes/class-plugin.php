@@ -24,7 +24,6 @@ final class Plugin {
 	 * @return void
 	 */
 	public static function boot(): void {
-		add_action( 'init', array( __CLASS__, 'load_textdomain' ) );
 		add_action( 'admin_init', array( __CLASS__, 'privacy_policy_content' ) );
 		Network::init();
 		Content::init();
@@ -74,15 +73,6 @@ final class Plugin {
 	public static function has_livery(): bool {
 		// Livery 0.7 or later: its preview takes other plugins' patterns, its catalog has the ready styles as recipes.
 		return defined( 'WINDROSE_LIVERY_VERSION' ) && version_compare( (string) constant( 'WINDROSE_LIVERY_VERSION' ), '0.7.0', '>=' );
-	}
-
-	/**
-	 * Loads translations.
-	 *
-	 * @return void
-	 */
-	public static function load_textdomain(): void {
-		load_plugin_textdomain( 'windrose-knotboard', false, dirname( plugin_basename( WINDROSE_KNOTBOARD_FILE ) ) . '/languages' );
 	}
 
 	/**
