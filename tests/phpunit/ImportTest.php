@@ -363,4 +363,56 @@ class ImportTest extends Knotboard_TestCase {
 		$this->assertSame( 'Música', Package::term_name( array( 'es' => 'Música' ), 'es', 'musician' ) );
 		$this->assertSame( 'Events', Package::term_name( 'Events', 'fr', 'events' ) );
 	}
+
+	/**
+	 * Markup that stops in the middle of a tag, a comment or a text area hides what follows from a token by token
+	 * comparison: the content filter drops the unfinished end, and what is left compares equal.
+	 *
+	 * @dataProvider unfinished_markup
+	 */
+	public function test_markup_that_ends_in_an_unfinished_token_never_passes_the_filter( string $content ): void {
+		$this->assertFalse( Import::passes_filter( $content ), 'Unfinished markup is refused.' );
+	}
+
+	/**
+	 * @return array<string, array{string}>
+	 */
+	public static function unfinished_markup(): array {
+		// The tag name apart: the coding standard takes a script tag in a string for a script printed by hand.
+		$script = sprintf( '<%s src="https://elsewhere.example/x.js"', 'script' );
+		$block  = '<!-- wp:paragraph --><p>Hi</p><!-- /wp:paragraph -->';
+		return array(
+			// The filter drops these ends, so only the check itself can refuse them.
+			'an unfinished comment after the last block'  => array( $block . '<!-- unfinished' ),
+			'an unfinished script tag after the last block' => array( $block . $script ),
+			'a lone opening bracket after the last block' => array( $block . '<' ),
+			'an unfinished tag with an event handler after a block without content' => array( $block . '<!-- wp:spacer /-->' . "\n" . '<img src=x onerror=alert(1) ' ),
+			// Inside a block: the filter's own changes already show.
+			'a script tag that never closes'              => array( '<!-- wp:html --><p>Hi</p>' . $script . ' x="<!-- /wp:html -->' ),
+			'an event handler in an unfinished tag'       => array( '<!-- wp:html --><p>Hi</p><svg onload=alert(1) x="<!-- /wp:html -->' ),
+			'a script behind an unfinished textarea'      => array( '<!-- wp:html --><p>Hi</p><!-- /wp:html --><!-- wp:html --><textarea><!-- /wp:html --><!-- wp:html -->' . $script . '></script><!-- /wp:html -->' ),
+			'an unfinished textarea alone'                => array( '<!-- wp:html --><p>Hi</p><textarea><!-- /wp:html -->' ),
+		);
+	}
+
+	public function test_complete_markup_still_passes_the_filter(): void {
+		$this->assertTrue( Import::passes_filter( '<!-- wp:paragraph -->' . "\n" . '<p class="has-text-align-center">Hi<br>there</p>' . "\n" . '<!-- /wp:paragraph -->' ) );
+		$this->assertTrue( Import::passes_filter( '<!-- wp:image {"id":1} --><figure class="wp-block-image"><img src="https://example.org/a.jpg" alt=""/></figure><!-- /wp:image -->' ) );
+		$this->assertTrue( Import::passes_filter( '<!-- wp:html --><textarea>Hi &amp; <b>there</b></textarea><!-- /wp:html -->' ), 'A text area keeps its text: the filter only writes it differently.' );
+		$this->assertFalse( Import::passes_filter( sprintf( '<!-- wp:html --><%1$s src="https://elsewhere.example/x.js"></%1$s><!-- /wp:html -->', 'script' ) ), 'Complete, and changed by the filter.' );
+		$this->assertFalse( Import::passes_filter( '<!-- wp:html --><math><title><img src=x onerror=alert(1)></title></math><!-- /wp:html -->' ), 'A title inside math is not plain text in a browser.' );
+		$this->assertFalse( Import::passes_filter( '<!-- wp:html --><svg><title><img src=x onerror=alert(1)></title></svg><!-- /wp:html -->' ) );
+	}
+
+	public function test_the_comparison_reads_the_text_inside_text_areas_and_titles(): void {
+		$tokens = new ReflectionMethod( Import::class, 'tokens' );
+		foreach ( array( 'textarea', 'title' ) as $tag ) {
+			$one = $tokens->invoke( null, sprintf( '<%1$s>one</%1$s>', $tag ) );
+			$two = $tokens->invoke( null, sprintf( '<%1$s><img src=x onerror=alert(1)></%1$s>', $tag ) );
+			$this->assertIsArray( $one );
+			$this->assertNotSame( $one, $two, "Two $tag elements with different text are different." );
+			$this->assertStringContainsString( 'onerror', implode( '', $two ) );
+		}
+		$this->assertSame( $tokens->invoke( null, '<textarea>a &lt; b</textarea>' ), $tokens->invoke( null, '<textarea>a < b</textarea>' ), 'The same text written two ways is the same.' );
+	}
 }

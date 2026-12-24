@@ -102,13 +102,16 @@ final class Rest {
 	}
 
 	/**
-	 * GET /copy: offered patterns only, in the order asked, ready to paste.
+	 * GET /copy: offered patterns only, in the order asked, ready to paste. The answer is always 200 with the list,
+	 * an empty one when none of them is offered (unpublished, deleted, behind a password): the selection page takes
+	 * that as "these left the library" and drops them. Anything else it gets (no route while the plugin is off, a
+	 * maintenance page, too many requests, a server error) is not an answer, and the visitor's selection stays.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @phpstan-param WP_REST_Request<array<string, mixed>> $request
-	 * @return WP_REST_Response|WP_Error
+	 * @return WP_REST_Response
 	 */
-	public static function copy( WP_REST_Request $request ) {
+	public static function copy( WP_REST_Request $request ): WP_REST_Response {
 		$ids   = self::ids( (string) $request->get_param( 'ids' ) );
 		$posts = array() === $ids ? array() : get_posts(
 			array(
@@ -127,9 +130,6 @@ final class Rest {
 				'content'  => Copy::for_visitors( $post->post_content ),
 				'pictures' => Copy::has_pictures( $post->post_content ),
 			);
-		}
-		if ( array() === $list ) {
-			return new WP_Error( 'windrose_knotboard_none', __( 'These patterns are not offered here.', 'windrose-knotboard' ), array( 'status' => 404 ) );
 		}
 		$response = new WP_REST_Response( array( 'patterns' => $list ) );
 		$response->header( 'Cache-Control', 'no-cache' );

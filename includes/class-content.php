@@ -71,6 +71,7 @@ final class Content {
 		add_filter( 'query_loop_block_query_vars', array( __CLASS__, 'grid_query' ) );
 		add_filter( 'query_vars', array( __CLASS__, 'query_vars' ) );
 		add_action( 'save_post_' . self::TYPE, array( __CLASS__, 'one_kind' ), 20 );
+		add_filter( 'wp_unique_post_slug_is_bad_flat_slug', array( __CLASS__, 'reserved_slug' ), 10, 3 );
 		add_action( 'load-options-permalink.php', array( __CLASS__, 'permalink_field' ) );
 		add_filter( 'user_has_cap', array( __CLASS__, 'grant' ), 10, 2 );
 		add_filter( 'manage_' . self::TYPE . '_posts_columns', array( __CLASS__, 'columns' ) );
@@ -239,8 +240,22 @@ final class Content {
 	}
 
 	/**
+	 * A library pattern never gets the slug `selection`: `<base>/selection/` is the selection's address, so the pattern
+	 * could not be opened. WordPress then adds a number (`selection-2`).
+	 *
+	 * @param bool|mixed $bad       Whether the slug is refused so far.
+	 * @param string     $slug      Slug.
+	 * @param string     $post_type Post type.
+	 * @return bool
+	 */
+	public static function reserved_slug( $bad, string $slug, string $post_type ): bool {
+		return (bool) $bad || ( self::TYPE === $post_type && 'selection' === $slug );
+	}
+
+	/**
 	 * Once per site and version, after every plugin registered its addresses: the four kinds, the site's language,
-	 * and the addresses rebuilt (never on every request).
+	 * a new slug for a pattern that took the selection's address before 0.2.8 (`reserved_slug()`), and the addresses
+	 * rebuilt (never on every request).
 	 *
 	 * @return void
 	 */
@@ -250,6 +265,16 @@ final class Content {
 		}
 		self::seed_kinds();
 		self::seed_language();
+		// A pattern published with the slug `selection` before 0.2.8: saved again with it, so WordPress renames it.
+		$taken = get_page_by_path( 'selection', OBJECT, self::TYPE );
+		if ( $taken instanceof WP_Post ) {
+			wp_update_post(
+				array(
+					'ID'        => $taken->ID,
+					'post_name' => 'selection',
+				)
+			);
+		}
 		flush_rewrite_rules( false );
 		update_option( 'windrose_knotboard_version', WINDROSE_KNOTBOARD_VERSION );
 	}

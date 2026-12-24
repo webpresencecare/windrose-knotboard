@@ -4,7 +4,7 @@ Tags: patterns, block themes, site editor, pattern library, multisite
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.2.7
+Stable tag: 0.2.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,12 +22,12 @@ Windrose Knotboard publishes a library of block patterns that visitors take to t
 * **Copies keep their pictures**, detached from your Media Library: on their own site, visitors click Upload under External media in WordPress's publish panel (or Upload to Media Library on a picture, or Replace), and WordPress copies the picture into their Media Library. The library tells them when they copy.
 * **Import packages**: Tools, Import, "Pattern library package" (or Pattern Library, Import), or `wp windrose-knotboard import`. A package is a zip of patterns of one pack in one language, with their pictures, kinds, categories, tags and texts. A dry run shows what is new, changed, unchanged or edited on your site since the last import; patterns no longer in their pack stay published or move to drafts, as you choose. Pictures go into your Media Library once, with their alternative text and credit. The format is in the plugin's README on GitHub.
 * **Pattern Notes**: "Translation not reviewed yet" on patterns imported with an unreviewed translation, and photo credits.
-* **Change it in the Site Editor**: the library, a pattern's page and the selection are templates made of blocks (Query Loop, Post Title, Post Excerpt, Post Terms, and Knotboard's blocks: Pattern Preview, Pattern Actions, Pattern Filter, Pattern Search, Pattern Preview Style, Pattern Selection Bar, Pattern Selection, Pattern Library Link, Pattern Notes). Move them, remove a filter, change the texts. The block pattern "Pattern Library grid" puts a grid of the library's patterns on any page.
+* **Change it in the Site Editor**: the library, a pattern's page and the selection are templates made of blocks (Query Loop, Post Title, Post Excerpt, Post Terms, and Knotboard's blocks: Pattern Preview, Pattern Actions, Pattern Filters, Pattern Filter, Pattern Search, Pattern Preview Style, Pattern Selection Bar, Pattern Selection, Pattern Library Link, Pattern Notes). Move them, remove a filter, change the texts. The block pattern "Pattern Library grid" puts a grid of the library's patterns on any page.
 * **On a network**: each site's administrators manage their site's library, unless network administrators turn that off (Network Settings, Pattern library).
 
 Copies use the color, size and spacing names of the Ipsum theme, so they fit Ipsum and its child themes, such as Windrose Prow for Ipsum. Names for other themes come in a later version.
 
-Knotboard needs Windrose Livery 0.7 or later (it draws the previews and holds the ready styles).
+Knotboard needs Windrose Livery 0.7 or later (it draws the previews and holds the ready styles). Get Windrose Livery from its GitHub repository: https://github.com/webpresencecare/windrose-livery
 
 Windrose Knotboard is part of the Windrose Suite, a free set of plugins and themes for WordPress networks: https://www.webpresencecare.com/windrose/ . Each Windrose plugin and theme works on its own.
 
@@ -37,7 +37,7 @@ Security: please report vulnerabilities privately through GitHub: https://github
 
 == Privacy ==
 
-Windrose Knotboard sets no cookies and contacts no other service.
+Windrose Knotboard sets no cookies. Nothing about visitors is sent to another service; this website itself contacts GitHub to check for updates of the plugin (External services, below).
 
 A visitor's selection and chosen style are kept in their own browser (local storage, not cookies) and never stored on this website. To show patterns in a style, their list and the chosen style are sent to this website, which draws the previews with sample text and stores nothing; Windrose Livery limits how many previews one connection gets (a keyed hash of the IP address and a counter, kept for one hour). Copying and downloading happen in the visitor's browser. Copied patterns keep their pictures at this website's address until the visitor uploads them to their own site, so until then their site loads them from here. The site's privacy policy guide (Settings, Privacy) has a paragraph about it.
 
@@ -68,6 +68,15 @@ Yes. I write the Windrose plugins and themes with Claude Code, Anthropic's AI co
 Uninstalling removes Knotboard's settings and the network switch. The library patterns stay in the database, as posts of any plugin do; reinstalling Knotboard shows them again.
 
 == Changelog ==
+
+= 0.2.8 =
+* Import check hardened: the check that the site's content filter leaves a pattern unchanged now refuses markup that stops in the middle of a tag, a comment or a text area, and also compares the text inside a text area or a title. No way to bring an unsafe pattern in through these gaps was found on WordPress 7.2, where such markup was already refused for other reasons; the check no longer depends on that.
+* The selection: when this website cannot answer (an error, maintenance, too many requests), a visitor's selection is no longer emptied. Patterns leave it only when this website says they are no longer offered; when none of them is, the selection empties, as before.
+* A pattern can no longer take the address of the selection (selection): WordPress gives it another slug. A pattern that already had it is renamed once, to selection-2.
+* Fix: a damaged preview style name kept in the browser no longer stops the library's page from working.
+* Uninstalling also removes the remembered page that offers Style Mermaid.
+* Texts: the readme lists the Pattern Filters block, says where to get Windrose Livery, and says that this website contacts GitHub for updates.
+* Code: the tests on GitHub also run on the newest WordPress release, not only on the nightly build.
 
 = 0.2.7 =
 * Code: translations load through WordPress's own loading (the plugin's Domain Path, WordPress 6.8 and later); the plugin no longer calls load_plugin_textdomain(). Nothing changes on sites.

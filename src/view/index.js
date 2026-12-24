@@ -22,6 +22,7 @@ import {
 	fileName,
 	isSelected,
 	move,
+	offeredIn,
 	pageOrder,
 	patternFile,
 	readSelection,
@@ -924,30 +925,34 @@ function mountSelection( root ) {
 					`${ config.rest }/copy?ids=${ ids.join( ',' ) }`,
 					{ credentials: 'omit' }
 				);
-				const data = response.ok
-					? await response.json()
-					: { patterns: [] };
-				const offered = data.patterns ?? [];
-				markup = new Map(
-					offered.map( ( p ) => [ Number( p.id ), p.content ] )
+				// Only the route's 200 answer says which patterns are still offered (an empty list: none of them);
+				// any other answer is a failure and leaves the selection alone (offeredIn()).
+				const offered = offeredIn(
+					response.status,
+					200 === response.status ? await response.json() : null
 				);
-				pictures = new Set(
-					offered
-						.filter( ( p ) => p.pictures )
-						.map( ( p ) => Number( p.id ) )
-				);
-				const fresh = refresh( selection, offered );
-				if ( count( fresh ) !== count( selection ) ) {
-					say(
-						__(
-							'Some patterns are no longer offered and left your selection.',
-							'windrose-knotboard'
-						),
-						status
+				if ( offered ) {
+					markup = new Map(
+						offered.map( ( p ) => [ Number( p.id ), p.content ] )
 					);
+					pictures = new Set(
+						offered
+							.filter( ( p ) => p.pictures )
+							.map( ( p ) => Number( p.id ) )
+					);
+					const fresh = refresh( selection, offered );
+					if ( count( fresh ) !== count( selection ) ) {
+						say(
+							__(
+								'Some patterns are no longer offered and left your selection.',
+								'windrose-knotboard'
+							),
+							status
+						);
+					}
+					setSelection( fresh );
+					return;
 				}
-				setSelection( fresh );
-				return;
 			} catch {}
 		}
 		render();
@@ -973,9 +978,11 @@ function showStyle( slug ) {
 	document
 		.querySelectorAll( '[data-windrose-knotboard-style]' )
 		.forEach( ( picker ) => {
+			// By value, not by a selector made from it: the slug comes from the browser's storage.
 			const radio =
-				picker.querySelector( `input[value="${ slug }"]` ) ||
-				picker.querySelector( 'input' );
+				[ ...picker.querySelectorAll( 'input' ) ].find(
+					( input ) => input.value === slug
+				) || picker.querySelector( 'input' );
 			if ( ! radio ) {
 				return;
 			}

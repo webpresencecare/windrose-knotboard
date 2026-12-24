@@ -382,7 +382,9 @@ test( 'refused: drafts and the site’s own patterns, also through the preview',
 	const context = await visitorContext( browser );
 	const r = context.request;
 	const own = site( 'post', 'list', '--post_type=wp_block', '--field=ID' );
-	expect( ( await r.get( `${ ROOT }/${ SITE }/wp-json/windrose-knotboard/v1/copy?ids=${ ids.draft },${ own }` ) ).status() ).toBe( 404 );
+	const none = await r.get( `${ ROOT }/${ SITE }/wp-json/windrose-knotboard/v1/copy?ids=${ ids.draft },${ own }` );
+	expect( none.status() ).toBe( 200 );
+	expect( ( await none.json() ).patterns ).toEqual( [] );
 	const recipe = JSON.stringify( ( await ( await r.get( `${ ROOT }/${ SITE }/wp-json/windrose-knotboard/v1/styles/ipsum` ) ).json() ).recipe );
 	const render = `${ ROOT }/${ SITE }/?windrose_livery_patterns=1`;
 	expect( ( await r.post( render, { form: { recipe, source: 'knotboard', items: `${ ids.draft },${ own }`, layout: 'list' } } ) ).status() ).toBe( 404 );

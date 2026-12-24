@@ -335,22 +335,28 @@ final class Import {
 	/**
 	 * Whether the site's content filter (`wp_kses_post()`, block attributes included) leaves the markup as it is.
 	 * KSES may write tags differently (attribute order, a void tag without its closing slash): the HTML is compared token by
-	 * token (tags with their attributes, text, block comments), not character by character.
+	 * token (tags with their attributes, text, block comments, and the text inside a `<textarea>` or `<title>`), not
+	 * character by character. Markup that stops in the middle of a token (an unfinished tag or comment, a `<textarea>`
+	 * or `<script>` that never closes) is refused, before or after the filter: what follows such a token cannot be
+	 * compared.
 	 *
 	 * @param string $content Block markup.
 	 * @return bool
 	 */
 	public static function passes_filter( string $content ): bool {
-		return self::tokens( wp_kses_post( $content ) ) === self::tokens( $content );
+		$before = self::tokens( $content );
+		$after  = self::tokens( wp_kses_post( $content ) );
+		return null !== $before && $after === $before;
 	}
 
 	/**
-	 * HTML as a list of tokens: tags (name, closer, sorted attributes), text, comments.
+	 * HTML as a list of tokens: tags (name, closer, sorted attributes, and for the tags that hold their text
+	 * themselves, such as `<textarea>` and `<title>`, that text), text, comments.
 	 *
 	 * @param string $html HTML.
-	 * @return list<string>
+	 * @return list<string>|null Null when the HTML ends in the middle of a token.
 	 */
-	private static function tokens( string $html ): array {
+	private static function tokens( string $html ): ?array {
 		$out  = array();
 		$html = new \WP_HTML_Tag_Processor( $html );
 		while ( $html->next_token() ) {
@@ -362,12 +368,12 @@ final class Import {
 					$attributes[ $name ] = is_string( $value ) ? $value : (bool) $value;
 				}
 				ksort( $attributes );
-				$out[] = ( $html->is_tag_closer() ? '/' : '' ) . $html->get_tag() . (string) wp_json_encode( $attributes );
+				$out[] = ( $html->is_tag_closer() ? '/' : '' ) . $html->get_tag() . (string) wp_json_encode( $attributes ) . $html->get_modifiable_text();
 			} else {
 				$out[] = $type . ':' . $html->get_modifiable_text();
 			}
 		}
-		return $out;
+		return $html->paused_at_incomplete_token() ? null : $out;
 	}
 
 	/**

@@ -9,6 +9,7 @@ import {
 	fileName,
 	isSelected,
 	move,
+	offeredIn,
 	pageOrder,
 	patternFile,
 	readSelection,
@@ -103,4 +104,31 @@ test( 'pattern files as core imports them, and their names', () => {
 	} );
 	assert.equal( fileName( 'Café: Opening hours!' ), 'cafe-opening-hours.json' );
 	assert.equal( fileName( 'مرحبا', 'header' ), 'header.json' );
+} );
+
+test( 'only a 200 answer of the copy route says what is still offered: any other leaves the selection alone', () => {
+	let s = emptySelection();
+	for ( const item of [ H1, S1, S2 ] ) {
+		s = toggle( s, item );
+	}
+	// As the selection page does: prune with the answer's list, or keep the selection when there is none.
+	const after = ( status, data ) => {
+		const offered = offeredIn( status, data );
+		return offered ? refresh( s, offered ) : s;
+	};
+	assert.deepEqual( ids( pageOrder( after( 200, { patterns: [ H1, S2 ] } ) ) ), [ 1, 5 ], 'A 200 answer prunes.' );
+	assert.equal( count( after( 200, { patterns: [] } ) ), 0, 'The route says none of them is offered any more: the selection empties.' );
+	assert.equal(
+		after( 404, { code: 'rest_no_route', message: 'No route was found.', data: { status: 404 } } ),
+		s,
+		'No route (the plugin is switched off) is not an answer.'
+	);
+	for ( const status of [ 401, 403, 404, 429, 500, 502, 503 ] ) {
+		assert.equal( offeredIn( status, { code: 'x', message: 'y', data: { status } } ), null, String( status ) );
+		assert.equal( offeredIn( status, { patterns: [] } ), null, String( status ) );
+		assert.equal( offeredIn( status, null ), null, String( status ) );
+		assert.equal( after( status, null ), s, `The selection is untouched after ${ status }.` );
+	}
+	assert.equal( offeredIn( 200, {} ), null, 'A 200 answer without a list is not an answer.' );
+	assert.equal( offeredIn( 200, null ), null );
 } );

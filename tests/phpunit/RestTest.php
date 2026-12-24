@@ -40,14 +40,17 @@ class RestTest extends Knotboard_TestCase {
 		$this->assertStringNotContainsString( 'wp-image-3', $data['patterns'][1]['content'] );
 		$this->assertTrue( $data['patterns'][1]['pictures'] );
 		$this->assertFalse( $data['patterns'][0]['pictures'] );
-		$this->assertSame( 404, $this->get( '/copy', array( 'ids' => (string) $off ) )->get_status() );
+		$none = $this->get( '/copy', array( 'ids' => (string) $off ) );
+		$this->assertSame( 200, $none->get_status(), 'None of them offered is an answer too: the selection page drops them.' );
+		$this->assertSame( array( 'patterns' => array() ), $none->get_data() );
 		wp_update_post(
 			array(
 				'ID'            => $b,
 				'post_password' => 'secret',
 			)
 		);
-		$this->assertSame( 404, $this->get( '/copy', array( 'ids' => (string) $b ) )->get_status(), 'A password-protected pattern is not offered.' );
+		$this->assertSame( array( 'patterns' => array() ), $this->get( '/copy', array( 'ids' => (string) $b ) )->get_data(), 'A password-protected pattern is not offered.' );
+		$this->assertSame( array( 'patterns' => array() ), $this->get( '/copy', array( 'ids' => 'x,0' ) )->get_data() );
 		$this->assertSame( 400, $this->get( '/copy' )->get_status() );
 		$this->assertCount( Rest::MAX_COPY, Rest::ids( implode( ',', range( 1, 100 ) ) ) );
 		$this->assertSame( array( 5, 2 ), Rest::ids( '5, 2,5,-1,0,x' ) );

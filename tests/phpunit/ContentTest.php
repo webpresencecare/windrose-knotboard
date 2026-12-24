@@ -166,4 +166,68 @@ class ContentTest extends Knotboard_TestCase {
 		Content::register();
 		$this->assertSame( 'patterns', Content::base() );
 	}
+
+	public function test_a_pattern_never_takes_the_selections_address(): void {
+		$published = $this->pattern( 'Selection' );
+		$this->assertSame( 'selection-2', get_post( $published )->post_name, 'patterns/selection/ is the selection, so the pattern gets another slug.' );
+
+		$draft = $this->pattern( 'Selection', '', 'section', 'draft' );
+		wp_update_post(
+			array(
+				'ID'          => $draft,
+				'post_name'   => 'selection',
+				'post_status' => 'publish',
+			)
+		);
+		$this->assertNotSame( 'selection', get_post( $draft )->post_name, 'Also when a draft with that slug is published.' );
+
+		$page = self::factory()->post->create(
+			array(
+				'post_type'  => 'page',
+				'post_title' => 'Selection',
+			)
+		);
+		$this->assertSame( 'selection', get_post( $page )->post_name, 'Other post types are not concerned.' );
+	}
+
+	public function test_a_pattern_that_already_has_the_selections_address_is_renamed_once(): void {
+		global $wpdb;
+		$id = $this->pattern( 'Selection' );
+		// As 0.2.7 stored it.
+		$wpdb->update( $wpdb->posts, array( 'post_name' => 'selection' ), array( 'ID' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- The state an earlier version left.
+		clean_post_cache( $id );
+		$other = $this->pattern( 'Hero' );
+		$this->assertSame( 'selection', get_post( $id )->post_name );
+
+		delete_option( 'windrose_knotboard_version' );
+		Content::upgrade();
+
+		$this->assertSame( 'selection-2', get_post( $id )->post_name );
+		$this->assertSame( 'hero', get_post( $other )->post_name );
+		$this->assertSame( WINDROSE_KNOTBOARD_VERSION, get_option( 'windrose_knotboard_version' ) );
+	}
+
+	public function test_uninstall_removes_the_settings_and_the_remembered_style_mermaid_page(): void {
+		$other = self::factory()->blog->create();
+		foreach ( array( get_current_blog_id(), $other ) as $site ) {
+			switch_to_blog( $site );
+			update_option( Content::BASE, 'designs' );
+			update_option( 'windrose_knotboard_version', WINDROSE_KNOTBOARD_VERSION );
+			set_transient( 'windrose_knotboard_mermaid_page', 12, DAY_IN_SECONDS );
+			restore_current_blog();
+		}
+		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+			define( 'WP_UNINSTALL_PLUGIN', 'windrose-knotboard/windrose-knotboard.php' );
+		}
+		require dirname( __DIR__, 2 ) . '/uninstall.php';
+
+		foreach ( array( get_current_blog_id(), $other ) as $site ) {
+			switch_to_blog( $site );
+			$this->assertFalse( get_option( Content::BASE ), "Address base on site $site." );
+			$this->assertFalse( get_option( 'windrose_knotboard_version' ), "Version mark on site $site." );
+			$this->assertFalse( get_transient( 'windrose_knotboard_mermaid_page' ), "Remembered page on site $site." );
+			restore_current_blog();
+		}
+		wp_delete_site( $other );
+	}
 }

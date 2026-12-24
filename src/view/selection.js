@@ -185,6 +185,24 @@ export function refresh( selection, offered ) {
 }
 
 /**
+ * What the copy route's answer says about the selection.
+ *
+ * - 200 with a list: the route's own answer. The patterns in it are still offered; the others left the library
+ *   (unpublished, deleted, behind a password) and leave the selection, all of them when the list is empty.
+ * - Anything else is not an answer: 404 without the route (the plugin switched off), 503 (maintenance), 429, 401 or
+ *   403 (a login wall), 500, or a 200 page that is not the route's JSON. The selection then stays as it is.
+ *
+ * @param {number} status HTTP status of the answer.
+ * @param {Object} data   The decoded answer, or null.
+ * @return {Object[]|null} Offered patterns, or null when there is no answer.
+ */
+export function offeredIn( status, data ) {
+	return 200 === status && Array.isArray( data?.patterns )
+		? data.patterns
+		: null;
+}
+
+/**
  * The selection as one page, top to bottom: header, content, footer.
  *
  * @param {Object} selection Selection.
