@@ -12,6 +12,11 @@ on:
 permissions:
   contents: read
 
+env:
+  # Composer downloads its packages from GitHub. With the workflow's own token they are not anonymous requests, which
+  # GitHub sometimes refuses ("429") when many runs start together.
+  COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
