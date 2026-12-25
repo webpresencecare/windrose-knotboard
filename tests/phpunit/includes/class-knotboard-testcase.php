@@ -158,9 +158,9 @@ abstract class Knotboard_TestCase extends WP_UnitTestCase {
 						'type'   => 'image/png',
 						'alt'    => 'A stage with a drum kit',
 						'credit' => array(
-							'author'     => 'Nilo Velez',
-							'author_url' => 'https://wordpress.org/photos/author/nilovelez/',
-							'source'     => 'https://wordpress.org/photos/photo/7086659866/',
+							'author'     => 'Jane Example',
+							'author_url' => 'https://example.org/photos/author/jane/',
+							'source'     => 'https://example.org/photos/photo/123/',
 							'licence'    => 'CC0 1.0',
 						),
 					),

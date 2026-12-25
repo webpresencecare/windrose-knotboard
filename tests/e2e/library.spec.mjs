@@ -528,7 +528,7 @@ function packageZip( name, keys ) {
 				sha256: sha( png ),
 				type: 'image/png',
 				alt: 'A dark stage',
-				credit: { author: 'Nilo Velez', author_url: 'https://wordpress.org/photos/author/nilovelez/', source: 'https://wordpress.org/photos/photo/7086659866/', licence: 'CC0 1.0' },
+				credit: { author: 'Jane Example', author_url: 'https://example.org/photos/author/jane/', source: 'https://example.org/photos/photo/123/', licence: 'CC0 1.0' },
 			},
 		},
 		patterns,
@@ -568,8 +568,8 @@ test( 'import: Tools, Import; upload, dry run, import, notes and credit; a patte
 	await expect( card( page, 'Stage band import E2E' ).locator( '.windrose-knotboard-notes__unreviewed' ) ).toHaveText( 'Translation not reviewed yet' );
 	await expect( card( page, 'Tour import E2E' ).locator( '.windrose-knotboard-notes' ) ).toHaveCount( 0 );
 	await page.goto( `${ LIB }stage-band-en/` );
-	await expect( page.locator( '.windrose-knotboard-notes__credit' ) ).toContainText( 'Photo: Nilo Velez, CC0 1.0' );
-	await expect( page.locator( '.windrose-knotboard-notes__credit a' ).last() ).toHaveAttribute( 'href', 'https://wordpress.org/photos/photo/7086659866/' );
+	await expect( page.locator( '.windrose-knotboard-notes__credit' ) ).toContainText( 'Photo: Jane Example, CC0 1.0' );
+	await expect( page.locator( '.windrose-knotboard-notes__credit a' ).last() ).toHaveAttribute( 'href', 'https://example.org/photos/photo/123/' );
 
 	// The same package again: unchanged. A smaller one: the missing pattern needs a choice; drafts.
 	await page.goto( `${ ROOT }/${ SITE }/wp-admin/admin.php?import=windrose-knotboard` );

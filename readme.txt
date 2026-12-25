@@ -49,7 +49,7 @@ A visitor's selection and chosen style are kept in their own browser (local stor
 
 = What happens to the pictures of a copied pattern? =
 
-They stay at the library's address until the visitor uploads them. WordPress shows "External media" with an Upload button in the publish panel before a page is first published, and "Upload to Media Library" on a selected Image block; Replace works everywhere (also for Cover and Media & Text in a page already published, and in headers and footers). Offer only pictures you may share: the Windrose Knots packs use CC0 or public domain pictures.
+They stay at the library's address until the visitor uploads them. WordPress shows "External media" with an Upload button in the publish panel before a page is first published, and "Upload to Media Library" on a selected Image block; Replace works everywhere (also for Cover and Media & Text in a page already published, and in headers and footers). Offer only pictures you may share, for example CC0 or public domain pictures.
 
 = Do visitors see my site's content in the previews? =
 

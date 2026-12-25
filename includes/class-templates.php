@@ -9,7 +9,7 @@
  * - `single-windrose_knotboard`: one pattern (`/<base>/<name>/`), large preview, actions.
  * - `windrose-knotboard-selection`: the visitor's selection (`/<base>/selection/`), opened in a new tab.
  * - A block pattern "Pattern Library grid" puts a grid of library patterns on any page (a Query Loop the owner can
- *   narrow to a category or a kind, as the old library's shortcode did); its filters lead to the library.
+ *   narrow to a category or a kind); its filters lead to the library.
  *
  * @package Windrose\Knotboard
  */

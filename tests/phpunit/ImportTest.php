@@ -154,7 +154,7 @@ class ImportTest extends Knotboard_TestCase {
 		);
 		$this->assertCount( 1, $media );
 		$this->assertSame( 'A stage with a drum kit', get_post_meta( $media[0], '_wp_attachment_image_alt', true ) );
-		$this->assertStringContainsString( 'Nilo Velez', get_post( $media[0] )->post_content );
+		$this->assertStringContainsString( 'Jane Example', get_post( $media[0] )->post_content );
 		$this->assertStringContainsString( '"id":' . $media[0], $post->post_content );
 		$this->assertStringContainsString( 'src="' . wp_get_attachment_url( $media[0] ) . '"', $post->post_content );
 		$this->assertStringContainsString( 'wp-image-' . $media[0], $post->post_content );
@@ -163,10 +163,10 @@ class ImportTest extends Knotboard_TestCase {
 
 		// Notes: credits on the pattern's page, no "not reviewed" for a reviewed text.
 		$notes = Blocks::render_notes( array(), '', new WP_Block( array( 'blockName' => 'windrose/pattern-notes' ), array( 'postId' => $post->ID ) ) );
-		$this->assertStringContainsString( 'Nilo Velez', $notes );
-		$this->assertStringContainsString( 'https://wordpress.org/photos/photo/7086659866/', $notes );
+		$this->assertStringContainsString( 'Jane Example', $notes );
+		$this->assertStringContainsString( 'https://example.org/photos/photo/123/', $notes );
 		$this->assertStringNotContainsString( 'not reviewed', $notes );
-		$this->assertStringNotContainsString( 'Nilo', Blocks::render_notes( array( 'credits' => false ), '', new WP_Block( array( 'blockName' => 'windrose/pattern-notes' ), array( 'postId' => $post->ID ) ) ) );
+		$this->assertStringNotContainsString( 'Jane Example', Blocks::render_notes( array( 'credits' => false ), '', new WP_Block( array( 'blockName' => 'windrose/pattern-notes' ), array( 'postId' => $post->ID ) ) ) );
 
 		// A second import: unchanged, the picture not added again.
 		$again = Import::run( array( $this->read( $this->package_file() ) ) );
