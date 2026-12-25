@@ -3,5 +3,5 @@
 		'wp-a11y',
 		'wp-i18n'
 	),
-	'version' => '6c6d5e5cd5c1d7eb5265'
+	'version' => 'a33bba48e4c036ff674c'
 );

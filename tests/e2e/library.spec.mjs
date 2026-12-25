@@ -1,7 +1,8 @@
 /**
  * The pattern library (Knotboard 0.1) on a WordPress network with WP-CLI (needs Windrose Livery 0.7 network active and
  * Windrose Prow for Ipsum installed). Environment: WINDROSE_E2E_HOST (the network's host, default localhost),
- * WINDROSE_E2E_USER (a network administrator for WP-CLI, default admin).
+ * WINDROSE_E2E_USER (a network administrator for WP-CLI, default admin), WINDROSE_E2E_WP_PATH (the WordPress folder;
+ * without it WP-CLI finds WordPress from the folder the tests run in).
  *
  * A throwaway site on Windrose Prow for Ipsum with seven library patterns from tests/e2e/fixtures (header, footer, hero, concert
  * list, opening hours in English and Arabic, one with pictures) with kinds, categories, tags and two languages, a draft,
@@ -31,12 +32,18 @@ const WORK = '/tmp/windrose-knotboard-e2e';
 const FIXTURES = new URL( './fixtures/', import.meta.url );
 const LIB = `${ ROOT }/${ SITE }/patterns/`;
 
+// The WordPress folder for WP-CLI: WINDROSE_E2E_WP_PATH. Without it WP-CLI finds WordPress itself, from the folder the
+// tests run in (or its own configuration).
+const WP_ARGS = process.env.WINDROSE_E2E_WP_PATH ? [ `--path=${ process.env.WINDROSE_E2E_WP_PATH }` ] : [];
 const wpAt = ( slug, ...args ) =>
-	execFileSync( 'wp', [ ...args, '--path=/var/www/html/web', `--url=${ ROOT }/${ slug ? slug + '/' : '' }` ], {
+	execFileSync( 'wp', [ ...args, ...WP_ARGS, `--url=${ ROOT }/${ slug ? slug + '/' : '' }` ], {
 		encoding: 'utf8',
 		stdio: [ 'ignore', 'pipe', 'pipe' ],
 	} ).trim();
 const wp = ( ...args ) => wpAt( '', ...args );
+let wpFolder = '';
+/** The WordPress folder, no slash at its end: WINDROSE_E2E_WP_PATH, or the one WP-CLI answers. */
+const wpPath = () => ( wpFolder ||= ( process.env.WINDROSE_E2E_WP_PATH || wp( 'eval', 'echo ABSPATH;' ) ).replace( /\/+$/, '' ) );
 const site = ( ...args ) => wpAt( SITE, ...args );
 
 function deleteSite() {
@@ -44,7 +51,7 @@ function deleteSite() {
 		const id = wp( 'site', 'list', '--field=blog_id', `--path__in=/${ SITE }/` );
 		if ( /^\d+$/.test( id ) ) {
 			wp( 'site', 'delete', id, '--yes' );
-			rmSync( `/var/www/html/web/wp-content/uploads/sites/${ id }`, { recursive: true, force: true } );
+			rmSync( `${ wpPath() }/wp-content/uploads/sites/${ id }`, { recursive: true, force: true } );
 		}
 	} catch {}
 }

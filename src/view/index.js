@@ -470,24 +470,29 @@ async function onAction( event ) {
 			? __( 'Copied', 'windrose-knotboard' )
 			: label;
 		button.classList.toggle( 'is-copied', done );
-		say(
-			done
-				? sprintf(
-						/* translators: %s: pattern title */
-						__(
-							'%s is copied. Paste it in your page.',
-							'windrose-knotboard'
-						),
-						item.title
-					) +
-						( '1' === box.dataset.pictures
-							? ' ' + picturesText( item.kind )
-							: '' )
-				: __(
-						'Your browser did not allow copying: use View code.',
-						'windrose-knotboard'
-					)
+		let message = __(
+			'Your browser did not allow copying: use View code.',
+			'windrose-knotboard'
 		);
+		if ( done ) {
+			message = sprintf(
+				/* translators: %s: pattern title */
+				__(
+					'%s is copied. Paste it in your page.',
+					'windrose-knotboard'
+				),
+				item.title
+			);
+			if ( '1' === box.dataset.pictures ) {
+				message = sprintf(
+					/* translators: 1: sentence saying the pattern is copied, 2: sentence about its pictures. */
+					__( '%1$s %2$s', 'windrose-knotboard' ),
+					message,
+					picturesText( item.kind )
+				);
+			}
+		}
+		say( message );
 		window.setTimeout( () => {
 			button.textContent = label;
 			button.classList.remove( 'is-copied' );

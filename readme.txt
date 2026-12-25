@@ -4,7 +4,7 @@ Tags: patterns, block themes, site editor, pattern library, multisite
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.2.8
+Stable tag: 0.2.9
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,10 @@ Yes. I write the Windrose plugins and themes with Claude Code, Anthropic's AI co
 Uninstalling removes Knotboard's settings and the network switch. The library patterns stay in the database, as posts of any plugin do; reinstalling Knotboard shows them again.
 
 == Changelog ==
+
+= 0.2.9 =
+* A release that needs a newer WordPress or PHP than the site has is not installed: WordPress refuses it where it checks, and the plugin's updater refuses the download in every other case. Each release now says its minimum versions, and Windrose Common 1.5.1 passes them to WordPress with the update offer and the "View details" window. No automatic update is started for such a release.
+* Built with the newest WordPress packages.
 
 = 0.2.8 =
 * Import check hardened: the check that the site's content filter leaves a pattern unchanged now refuses markup that stops in the middle of a tag, a comment or a text area, and also compares the text inside a text area or a title. No way to bring an unsafe pattern in through these gaps was found on WordPress 7.2, where such markup was already refused for other reasons; the check no longer depends on that.

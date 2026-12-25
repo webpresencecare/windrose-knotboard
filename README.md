@@ -72,15 +72,17 @@ Where: **Tools, Import, "Pattern library package"** (core's `register_importer()
 
 PHP checks: `php -l`, PHPCS with the WordPress coding standards (`phpcs.xml.dist`) and PHPStan level 8 (`phpstan.neon.dist`). PHPUnit runs in multisite mode on a WordPress test library installed by `bin/install-wp-tests.sh` (`phpunit.xml.dist`; single site: `phpunit-single.xml.dist`). It loads Windrose Livery when its repository sits next to this one; on GitHub the tests that need it are skipped. PHPStan knows Livery's two classes from `stubs/windrose-livery.php`, WP-CLI's from `stubs/wp-cli.php`.
 
-Playwright `tests/e2e/library.spec.mjs` runs against a WordPress multisite with WP-CLI, Windrose Livery network active and Windrose Prow for Ipsum installed (environment variables `WINDROSE_E2E_HOST`, the network's host, default `localhost`; `WINDROSE_E2E_USER`, a network administrator, default `admin`; `WINDROSE_PASS`, that user's password). It works on a throwaway site with library patterns from `tests/e2e/fixtures` (a header, a hero, a concert list, a footer, an Arabic version of the opening hours, one with pictures), a draft and one of the site's own patterns, and packages it makes for the import screen; see the file's header for what it checks. Everything is deleted at the end.
+Playwright `tests/e2e/library.spec.mjs` runs against a WordPress multisite with WP-CLI, Windrose Livery network active and Windrose Prow for Ipsum installed (environment variables `WINDROSE_E2E_HOST`, the network's host, default `localhost`; `WINDROSE_E2E_USER`, a network administrator, default `admin`; `WINDROSE_E2E_WP_PATH`, the WordPress folder: without it WP-CLI finds WordPress from the folder the tests run in; your own Playwright configuration logs that administrator in, for example with a password read from `WINDROSE_PASS`). Screenshots go to Playwright's output folder. It works on a throwaway site with library patterns from `tests/e2e/fixtures` (a header, a hero, a concert list, a footer, an Arabic version of the opening hours, one with pictures), a draft and one of the site's own patterns, and packages it makes for the import screen; see the file's header for what it checks. Everything is deleted at the end.
 
 **Version bump**: the `Version` header and `WINDROSE_KNOTBOARD_VERSION` in `windrose-knotboard.php`, `Stable tag` and the changelog in `readme.txt`, `version` in `package.json` (and `package-lock.json`).
+
+**Release**: tag `vX.Y.Z` and push the tag. `.github/workflows/release.yml` builds `windrose-knotboard.zip` with `bin/build-zip.sh` and publishes the release. Its notes start with the `Requires at least` and `Requires PHP` headers of `windrose-knotboard.php`, which the updater reads (the workflow fails when one is missing or is not a version of two or three numbers). The release is a draft first: the workflow reads its notes back and publishes it only when the two lines are there, each on its own; otherwise it stays a draft, which no site sees.
 
 `common/` is Windrose Common (the update library), copied from Windrose Helm with `windrose-helm/bin/sync-common.sh`; never edit it here.
 
 ## Status
 
-Updates come from this repository's GitHub releases: each download is checked against the sha256 digest GitHub publishes before it is installed. A wordpress.org version may come later, after independent reviews.
+Updates come from this repository's GitHub releases: each download is checked against the sha256 digest GitHub publishes before it is installed. A release that needs a newer WordPress or PHP than the site has is not installed: WordPress refuses it where it checks, and the plugin's updater refuses the download in every other case. A wordpress.org version may come later, after independent reviews.
 
 ## Security
 
