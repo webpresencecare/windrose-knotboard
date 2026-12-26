@@ -1,12 +1,12 @@
 {
   "name": "windrose-knotboard",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "private": true,
   "description": "Windrose Knotboard: the pattern library's blocks on the site and in the editor.",
   "license": "GPL-2.0-or-later",
   "scripts": {
     "build": "npm run manifest && wp-scripts build view=./src/view/index.js blocks=./src/blocks/index.js --output-path=build",
-    "postbuild": "node bin/guard-build.mjs",
+    "postbuild": "node bin/guard-build.mjs && node bin/third-party-notices.js",
     "start": "npm run manifest && wp-scripts start view=./src/view/index.js blocks=./src/blocks/index.js --output-path=build",
     "manifest": "wp-scripts build-blocks-manifest --input=blocks --output=blocks/blocks-manifest.php && node bin/guard-build.mjs blocks",
     "lint:js": "wp-scripts lint-js src",

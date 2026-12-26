@@ -1,8 +1,9 @@
 <?php
 /**
  * PHPUnit bootstrap: the WordPress test library (multisite), with Windrose Knotboard loaded as a network plugin, and
- * Windrose Livery (which draws the previews) when its repository sits next to this one (otherwise, as on GitHub, the
- * tests that need it are skipped).
+ * Windrose Livery (which draws the previews) when its repository (https://github.com/webpresencecare/windrose-livery)
+ * is checked out next to this one, in a folder named `windrose-livery`, as the workflow on GitHub does. Without it the
+ * tests that need Livery are skipped.
  *
  * Environment:
  * - WP_TESTS_DIR: the test library (tests/phpunit of wordpress-develop), as bin/install-wp-tests.sh installs it.

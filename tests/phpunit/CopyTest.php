@@ -97,7 +97,7 @@ class CopyTest extends WP_UnitTestCase {
 		$out = Copy::for_visitors( $in );
 		$this->assertStringNotContainsString( 'linkDestination', $out );
 		$this->assertStringNotContainsString( 'photo-link', $out );
-		// As the regular expressions did before the HTML API: spaces before the picture go, the one after the link stays.
+		// The link goes, with the spaces before the picture; one line break stays before the closing tag.
 		$this->assertStringContainsString( '<figure class="wp-block-media-text__media"><img src="' . self::IMG . '" alt="Stage"/>' . "\n" . '</figure>', $out );
 		$this->assertStringContainsString( '<p>See <a href="https://example.org/">more</a></p>', $out );
 	}

@@ -1,5 +1,5 @@
 # Left out of the release zip (bin/build-zip.sh): one path per line, relative to the plugin folder.
-# build/ (the compiled admin screen) and common/ ship in the zip.
+# build/ (the compiled scripts and styles of the blocks) and common/ ship in the zip.
 .git
 .github
 .gitignore
@@ -19,6 +19,7 @@ composer.lock
 vendor
 package.json
 package-lock.json
+webpack.config.js
 README.md
 CONTRIBUTING.md
 SECURITY.md

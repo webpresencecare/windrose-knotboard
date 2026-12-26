@@ -1,6 +1,8 @@
-# Checks every push to main and every pull request (Playwright is not run here: it needs a WordPress network): php -l on PHP 8.4 and 8.5, WordPress coding standards, PHPStan level 8 on PHP 8.4, JavaScript
-# and style lint with a fresh build equal to the committed build/, PHPUnit (multisite and single site) on the newest
-# WordPress release and the nightly, each with PHP 8.4 and 8.5. A green tick on the commit before tagging a release.
+# Checks every push to main and every pull request (Playwright is not run here: it needs a WordPress network): php -l
+# on PHP 8.4 and 8.5, WordPress coding standards, PHPStan level 8 on PHP 8.4, JavaScript and style lint with a fresh
+# build equal to the committed build/, PHPUnit (multisite and single site, with Windrose Livery checked out next to the
+# plugin) on the newest WordPress release and the nightly, each with PHP 8.4 and 8.5. A green tick on the commit before
+# tagging a release.
 name: CI
 
 on:
@@ -54,13 +56,18 @@ jobs:
           php-version: '8.4'
           coverage: none
           tools: composer:v2
-      - run: composer install --prefer-dist --no-interaction --no-progress
+      - name: composer install (tried again when GitHub refuses a download)
+        run: |
+          for try in 1 2 3 4; do
+            composer install --prefer-dist --no-interaction --no-progress && exit 0
+            [ "$try" = 4 ] || sleep $(( try * 30 ))
+          done
+          exit 1
       - name: PHPCS
         run: vendor/bin/phpcs --standard=phpcs.xml.dist
       - name: PHPStan level 8
         run: vendor/bin/phpstan analyse -c phpstan.neon.dist --no-progress --memory-limit=1G
 
-  # For a plugin without JavaScript (no package.json), delete this job.
   javascript:
     name: JavaScript (lint, unit tests, build up to date)
     runs-on: ubuntu-latest
@@ -78,7 +85,7 @@ jobs:
       - name: A fresh build must equal the committed build/
         run: |
           npm run build
-          if ! git diff --exit-code -- build/; then
+          if ! git diff --exit-code -- build/ || [ -n "$(git status --porcelain -- build/)" ]; then
             echo "::error::build/ is out of date: run npm run build and commit the result."
             exit 1
           fi
@@ -110,13 +117,28 @@ jobs:
       DB_HOST: 127.0.0.1:3306
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Windrose Livery, which draws the previews, next to the plugin (where tests/phpunit/bootstrap.php looks for it), so
+      # the tests that need it run. Its repository as it is: the committed build/ and common/ are all it needs to load.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: webpresencecare/windrose-livery
+          path: .windrose-livery
+          persist-credentials: false
+      - name: Windrose Livery next to the plugin
+        run: mv .windrose-livery ../windrose-livery
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ matrix.php }}
           coverage: none
           tools: composer:v2
           extensions: mysqli, zip, intl, sodium
-      - run: composer install --prefer-dist --no-interaction --no-progress
+      - name: composer install (tried again when GitHub refuses a download)
+        run: |
+          for try in 1 2 3 4; do
+            composer install --prefer-dist --no-interaction --no-progress && exit 0
+            [ "$try" = 4 ] || sleep $(( try * 30 ))
+          done
+          exit 1
       - name: WordPress and its test library
         env:
           WP_BUILD: ${{ matrix.wp }}

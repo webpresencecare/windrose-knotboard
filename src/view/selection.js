@@ -1,7 +1,7 @@
 /**
  * The visitor's selection (plain functions, tested with node --test): at most one header and one footer (template
  * parts) and any number of sections and pages (content), in the visitor's order. Each entry keeps what the selection
- * page needs ({id, kind, title, lang}). Kept in the visitor's browser only.
+ * page needs ({id, kind, title, lang, dir}). Kept in the visitor's browser only.
  */
 
 const PARTS = [ 'header', 'footer' ];
@@ -103,7 +103,7 @@ export function isSelected( selection, id ) {
  * Adds or removes a pattern: a header or footer replaces the one chosen before; content is added at the end.
  *
  * @param {Object} selection Selection.
- * @param {Object} raw       Pattern ({id, kind, title, lang}).
+ * @param {Object} raw       Pattern ({id, kind, title, lang, dir}).
  * @return {Object} New selection.
  */
 export function toggle( selection, raw ) {

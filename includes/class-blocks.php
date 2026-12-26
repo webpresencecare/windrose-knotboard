@@ -14,6 +14,7 @@
  * | `windrose/pattern-selection-bar` | The number of chosen patterns and "See selection" (opens in a new tab) |
  * | `windrose/pattern-selection` | The selection: order, remove, Copy header, Copy footer, Copy content, Download, preview |
  * | `windrose/pattern-back` | A link back to the library |
+ * | `windrose/pattern-notes` | "Translation not reviewed yet" and the photo credits of an imported pattern |
  *
  * Filters and search are plain links and a form (they work without JavaScript); previews, copies and the selection
  * need it. Previews are drawn by Windrose Livery on this site (one request for all the thumbnails of a page).
@@ -838,11 +839,14 @@ final class Blocks {
 			$licence = esc_html( (string) ( $credit['licence'] ?? '' ) );
 			$source  = (string) ( $credit['source'] ?? '' );
 			$licence = '' !== $source && '' !== $licence ? '<a href="' . esc_url( $source ) . '">' . $licence . '</a>' : $licence;
-			$parts[] = '<span class="windrose-knotboard-notes__credit">' . ( '' !== $licence
-				/* translators: 1: photographer's name, 2: licence, for example CC0 1.0 */
-				? sprintf( __( 'Photo: %1$s, %2$s', 'windrose-knotboard' ), $author, $licence )
+			if ( '' !== $licence ) {
+				/* translators: 1: photographer's name, 2: license, for example CC0 1.0 */
+				$text = sprintf( esc_html__( 'Photo: %1$s, %2$s', 'windrose-knotboard' ), $author, $licence );
+			} else {
 				/* translators: %s: photographer's name */
-				: sprintf( __( 'Photo: %s', 'windrose-knotboard' ), $author ) ) . '</span>';
+				$text = sprintf( esc_html__( 'Photo: %s', 'windrose-knotboard' ), $author );
+			}
+			$parts[] = '<span class="windrose-knotboard-notes__credit">' . $text . '</span>';
 		}
 		if ( array() === $parts ) {
 			return '';

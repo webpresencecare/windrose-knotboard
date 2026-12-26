@@ -66,13 +66,14 @@ abstract class Knotboard_TestCase extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Skips a test that needs Windrose Livery 0.7 (not on GitHub, where Livery's repository is not checked out next to this one).
+	 * Skips a test that needs Windrose Livery 0.7 or later when it is not loaded (the bootstrap loads it from a
+	 * `windrose-livery` folder next to this repository; the workflow on GitHub checks it out there).
 	 *
 	 * @return void
 	 */
 	protected function needs_livery(): void {
 		if ( ! \Windrose\Knotboard\Plugin::has_livery() ) {
-			$this->markTestSkipped( 'Windrose Livery 0.7 is not loaded (its repository sits next to this one locally).' );
+			$this->markTestSkipped( 'Windrose Livery 0.7 or later is not loaded: check out its repository next to this one, in a folder named windrose-livery.' );
 		}
 	}
 

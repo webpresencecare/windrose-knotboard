@@ -20,4 +20,4 @@ Only the latest release receives security fixes. Updates come from this reposito
 
 ## Scope
 
-In scope: the code in this repository, as released. Out of scope: WordPress core, Multisite Language Switcher and other third-party plugins and themes (report to their maintainers), and issues that need a network administrator account to exploit against their own network, unless they cross a site boundary they should not.
+In scope: the code in this repository, as released. Out of scope: WordPress core and third-party plugins and themes (report to their maintainers), Windrose Livery (report in its own repository, the same way), and issues that need a network administrator account to exploit against their own network, unless they cross a site boundary they should not.

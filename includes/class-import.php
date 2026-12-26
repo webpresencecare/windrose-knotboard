@@ -527,7 +527,7 @@ final class Import {
 	}
 
 	/**
-	 * A credit line for the Media Library (author, licence, source).
+	 * A credit line for the Media Library (author, license, source).
 	 *
 	 * @param array<string, string> $credit Credit.
 	 * @return string

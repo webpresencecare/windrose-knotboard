@@ -1,5 +1,5 @@
 /**
- * The pattern library (Knotboard 0.1) on a WordPress network with WP-CLI (needs Windrose Livery 0.7 network active and
+ * The pattern library on a WordPress network with WP-CLI (needs Windrose Livery 0.7 network active and
  * Windrose Prow for Ipsum installed). Environment: WINDROSE_E2E_HOST (the network's host, default localhost),
  * WINDROSE_E2E_USER (a network administrator for WP-CLI, default admin), WINDROSE_E2E_WP_PATH (the WordPress folder;
  * without it WP-CLI finds WordPress from the folder the tests run in).

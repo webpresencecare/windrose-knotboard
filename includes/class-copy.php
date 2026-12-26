@@ -5,7 +5,9 @@
  * classes and link that come with it) and keep the picture's full address, so on the visitor's site WordPress treats
  * the picture as an outside one: the publish panel's "External media" Upload button, the Image toolbar's "Upload to
  * Media Library", or Replace, put it into their own Media Library (WordPress 7.2 downloads it on their server).
- * Everything else stays as saved. Copies keep Ipsum's names (Ipsum, Windrose Prow for Ipsum; the colors are Twenty Twenty-Five's too); other themes' names later.
+ * Everything else stays as saved: copies keep the preset names (colors, sizes, spacing) their patterns were written
+ * with, and nothing is renamed for another theme. Patterns written with Ipsum's names fit Ipsum and its child themes
+ * (Windrose Prow for Ipsum); Ipsum's color names are Twenty Twenty-Five's too.
  *
  * @package Windrose\Knotboard
  */

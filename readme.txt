@@ -4,7 +4,7 @@ Tags: patterns, block themes, site editor, pattern library, multisite
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.2.9
+Stable tag: 0.2.10
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ Windrose Knotboard publishes a library of block patterns that visitors take to t
 * **Change it in the Site Editor**: the library, a pattern's page and the selection are templates made of blocks (Query Loop, Post Title, Post Excerpt, Post Terms, and Knotboard's blocks: Pattern Preview, Pattern Actions, Pattern Filters, Pattern Filter, Pattern Search, Pattern Preview Style, Pattern Selection Bar, Pattern Selection, Pattern Library Link, Pattern Notes). Move them, remove a filter, change the texts. The block pattern "Pattern Library grid" puts a grid of the library's patterns on any page.
 * **On a network**: each site's administrators manage their site's library, unless network administrators turn that off (Network Settings, Pattern library).
 
-Copies use the color, size and spacing names of the Ipsum theme, so they fit Ipsum and its child themes, such as Windrose Prow for Ipsum. Names for other themes come in a later version.
+Copies keep the color, size and spacing names their patterns were written with, and Knotboard changes none of them for another theme. Patterns written with the Ipsum theme's names fit Ipsum and its child themes, such as Windrose Prow for Ipsum.
 
 Knotboard needs Windrose Livery 0.7 or later (it draws the previews and holds the ready styles). Get Windrose Livery from its GitHub repository: https://github.com/webpresencecare/windrose-livery
 
@@ -43,7 +43,7 @@ A visitor's selection and chosen style are kept in their own browser (local stor
 
 == External services ==
 
-* The bundled update library contacts the GitHub API (api.github.com) to check for and download updates of Windrose plugins: sent are the repository name and a "Windrose" User-Agent. GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service, privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+* The bundled update library contacts the GitHub API (api.github.com) to check for updates of Windrose plugins, and downloads them from GitHub's file hosts (objects.githubusercontent.com, release-assets.githubusercontent.com or github-releases.githubusercontent.com): sent are the repository name and a "Windrose" User-Agent. GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service, privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Frequently Asked Questions ==
 
@@ -68,6 +68,13 @@ Yes. I write the Windrose plugins and themes with Claude Code, Anthropic's AI co
 Uninstalling removes Knotboard's settings and the network switch. The library patterns stay in the database, as posts of any plugin do; reinstalling Knotboard shows them again.
 
 == Changelog ==
+
+= 0.2.10 =
+* Pattern Filter shown as links or as a cloud: the chosen value now looks chosen (bold, with a stronger border); before, only "All" did.
+* The External services section names the hosts updates are downloaded from.
+* The plugin description says what copies do today: they keep the color, size and spacing names their patterns were written with.
+* The release zip now holds a translations template (languages/windrose-knotboard.pot).
+* Windrose Common 1.5.2 (comments only). No change in behavior.
 
 = 0.2.9 =
 * A release that needs a newer WordPress or PHP than the site has is not installed: WordPress refuses it where it checks, and the plugin's updater refuses the download in every other case. Each release now says its minimum versions, and Windrose Common 1.5.1 passes them to WordPress with the update offer and the "View details" window. No automatic update is started for such a release.

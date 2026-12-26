@@ -2,7 +2,7 @@
 /**
  * Adds WordPress's direct access guard to the PHP files that `wp-scripts build` writes (`*.asset.php`,
  * `blocks-manifest.php`): they only return an array, but every PHP file of a plugin should stop when opened directly.
- * Files that already have the guard (copied `render.php` files) stay as they are.
+ * A file that already has the guard stays as it is.
  *
  * Usage: node bin/guard-build.mjs [folder]   (default: build; run after every build, see package.json)
  */
