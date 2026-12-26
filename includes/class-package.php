@@ -343,7 +343,7 @@ final class Package {
 	 * @return WP_Error
 	 */
 	private static function error( string $name, string $message ): WP_Error {
-		/* translators: 1: file name, 2: what is wrong */
+		/* translators: 1: file name, 2: why the file cannot be used. */
 		return new WP_Error( 'windrose_knotboard_package', sprintf( __( '%1$s: %2$s', 'windrose-knotboard' ), $name, $message ) );
 	}
 

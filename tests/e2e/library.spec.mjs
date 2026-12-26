@@ -15,7 +15,9 @@
  * goes in with the Site Editor's Import pattern from JSON. Administrator: the templates in the Site Editor, the
  * address base on Settings, Permalinks, the network switch. Import (0.2): Tools, Import lists the importer; a package
  * made here goes through upload, dry run and import, its pattern shows "Translation not reviewed yet" and its photo
- * credit; a smaller package asks what happens to the pattern no longer in it. Everything is deleted at the end.
+ * credit; a smaller package asks what happens to the pattern no longer in it. Everything made here is deleted at the
+ * end, and Knotboard's network setting is put back as it was. The site belongs to the network's first super admin
+ * (WP-CLI's choice when no address is given), so no user is created.
  */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -57,6 +59,8 @@ function deleteSite() {
 }
 
 const ids = {};
+// Knotboard's network setting as it was before the tests, as JSON ("null": not stored). Empty until it has been read.
+let networkBefore = '';
 
 /** Makes a library pattern from a fixture, with its terms. */
 function pattern( key, file, title, excerpt, terms, status = 'publish', replace = {} ) {
@@ -75,9 +79,15 @@ function pattern( key, file, title, excerpt, terms, status = 'publish', replace 
 test.describe.configure( { mode: 'serial' } );
 
 test.beforeAll( () => {
+	networkBefore = wp( 'eval', "echo wp_json_encode( get_site_option( 'windrose_knotboard_network', null ) );" );
+	// The tests start from the default, whatever is stored (a run that was stopped may have left the switch off).
+	try {
+		wp( 'site', 'option', 'delete', 'windrose_knotboard_network' );
+	} catch {}
 	mkdirSync( WORK, { recursive: true } );
 	deleteSite();
-	wp( 'site', 'create', `--slug=${ SITE }`, `--title=${ SITE_TITLE }`, `--email=${ USER }@example.com` );
+	// No --email: WP-CLI then gives the site to the first super admin. With an address nobody has, it creates a user.
+	wp( 'site', 'create', `--slug=${ SITE }`, `--title=${ SITE_TITLE }` );
 	site( 'theme', 'activate', 'windrose-prow-ipsum' );
 	// The site's own language (English) is made by Knotboard on the site's first request.
 	expect( site( 'term', 'list', 'windrose_knotboard_language', '--field=slug' ) ).toBe( 'en' );
@@ -100,9 +110,14 @@ test.beforeAll( () => {
 test.afterAll( () => {
 	deleteSite();
 	rmSync( WORK, { recursive: true, force: true } );
+	// The last test turns the network switch off: back to what it was (deleted only when it was not stored).
+	// Deleting a setting that is not stored is an error for WP-CLI: only that is let through.
 	try {
 		wp( 'site', 'option', 'delete', 'windrose_knotboard_network' );
 	} catch {}
+	if ( networkBefore && 'null' !== networkBefore ) {
+		wp( 'site', 'option', 'update', 'windrose_knotboard_network', networkBefore, '--format=json' );
+	}
 } );
 
 const visitorContext = async ( browser ) => {

@@ -255,7 +255,7 @@ final class Importer {
 			)
 		);
 		if ( isset( $moved['error'] ) || ! isset( $moved['file'], $moved['url'], $moved['type'] ) ) {
-			/* translators: 1: file name, 2: reason */
+			/* translators: 1: file name, 2: why the file cannot be used. */
 			return new WP_Error( 'windrose_knotboard_upload', sprintf( __( '%1$s: %2$s', 'windrose-knotboard' ), $file['name'], (string) ( $moved['error'] ?? '' ) ) );
 		}
 		$id = wp_insert_attachment(

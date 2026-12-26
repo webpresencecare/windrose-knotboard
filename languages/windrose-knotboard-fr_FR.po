@@ -1,385 +1,988 @@
-# French translation of Windrose Knotboard - Pattern Library 0.2.10.
+# French translation of Windrose Knotboard - Pattern Library 0.2.12.
 # This file is distributed under the same license as the plugin (GPL-2.0-or-later).
 msgid ""
 msgstr ""
+"Project-Id-Version: Windrose Knotboard - Pattern Library 0.2.12\n"
+"Report-Msgid-Bugs-To: https://github.com/webpresencecare/windrose-knotboard/issues\n"
+"POT-Creation-Date: 2026-12-26T13:26:24+01:00\n"
 "PO-Revision-Date: 2026-12-26 08:21:16+0000\n"
+"Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: GlotPress/4.1.0\n"
-"Language: fr_FR\n"
-"Project-Id-Version: Windrose Knotboard - Pattern Library 0.2.10\n"
 "X-Domain: windrose-knotboard\n"
 
-#. translators: 1: sentence saying the pattern is copied, 2: sentence about its
-#. pictures.
-#: build/view.js:5
-msgid "%1$s %2$s"
-msgstr "%1$s %2$s"
+#. Plugin Name of the plugin
+#: windrose-knotboard.php:3
+msgid "Windrose Knotboard - Pattern Library"
+msgstr "Windrose Knotboard - Bibliothèque de compositions"
 
-#. translators: 1: Plugin name, 2: PHP version the new plugin version needs, 3:
-#. PHP version of this server.
-#: common/includes/class-updater.php:380
-msgid "%1$s was not updated: the new version needs PHP %2$s or newer, and this server runs PHP %3$s."
-msgstr "L’extension %1$s n’a pas été mise à jour : la nouvelle version nécessite PHP %2$s ou une version ultérieure, et ce serveur utilise PHP %3$s."
+#. Plugin URI of the plugin
+#: windrose-knotboard.php:4
+msgid "https://www.webpresencecare.com/plugins"
+msgstr "https://www.webpresencecare.com/plugins"
 
-#. translators: 1: Plugin name, 2: WordPress version the new plugin version
-#. needs, 3: WordPress version of this site.
+#. Description of the plugin
+#: windrose-knotboard.php:5
+msgid "A pattern library on your site: visitors filter and search your library patterns, see them in a style of their choice, copy one, or build a selection (header, footer, content) and copy or download it for their own site. Built from templates you can change in the Site Editor."
+msgstr "Une bibliothèque de compositions sur votre site : les internautes filtrent et recherchent les compositions de votre bibliothèque, les voient dans le style de leur choix, en copient une, ou constituent une sélection (entête, pied de page, contenu) à copier ou à télécharger pour leur propre site. Construite à partir de modèles que vous pouvez modifier dans l’éditeur de site."
+
+#. Author of the plugin
+#: windrose-knotboard.php:10
+msgid "Patricia BT"
+msgstr "Patricia BT"
+
+#. Author URI of the plugin
+#: windrose-knotboard.php:11
+msgid "https://patriciabt.com"
+msgstr "https://patriciabt.com"
+
+#: common/includes/class-updater.php:330
+msgid "This update package belongs to another plugin. Update stopped."
+msgstr "Ce paquet de mise à jour appartient à une autre extension. Mise à jour interrompue."
+
+#: common/includes/class-updater.php:338
+msgid "This update package is not the latest release of the plugin. Check for updates again."
+msgstr "Ce paquet de mise à jour n’est pas la dernière version publiée de l’extension. Vérifiez à nouveau les mises à jour."
+
+#. translators: 1: Plugin name, 2: WordPress version the new plugin version needs, 3: WordPress version of this site.
 #: common/includes/class-updater.php:368
+#, php-format
 msgid "%1$s was not updated: the new version needs WordPress %2$s or newer, and this site runs WordPress %3$s."
 msgstr "L’extension %1$s n’a pas été mise à jour : la nouvelle version nécessite WordPress %2$s ou une version ultérieure, et ce site utilise WordPress %3$s."
 
-#: blocks/pattern-style/block.json
-msgctxt "block keyword"
-msgid "style"
-msgstr "style"
+#. translators: 1: Plugin name, 2: PHP version the new plugin version needs, 3: PHP version of this server.
+#: common/includes/class-updater.php:380
+#, php-format
+msgid "%1$s was not updated: the new version needs PHP %2$s or newer, and this server runs PHP %3$s."
+msgstr "L’extension %1$s n’a pas été mise à jour : la nouvelle version nécessite PHP %2$s ou une version ultérieure, et ce serveur utilise PHP %3$s."
 
-#: blocks/pattern-style/block.json
-msgctxt "block description"
-msgid "Lets visitors choose the style the pattern previews use (Windrose Livery's ready styles)."
-msgstr "Permet aux internautes de choisir le style utilisé par les aperçus des compositions (les styles prêts à l’emploi de Windrose Livery)."
+#: common/includes/class-updater.php:423
+msgid "The update package could not be downloaded from GitHub."
+msgstr "Le paquet de mise à jour n’a pas pu être téléchargé depuis GitHub."
 
-#: blocks/pattern-style/block.json
-msgctxt "block title"
-msgid "Pattern Preview Style"
-msgstr "Style d’aperçu des compositions"
+#: common/includes/class-updater.php:505
+msgid "This file name or release is not valid."
+msgstr "Ce nom de fichier ou cette version publiée n’est pas valide."
 
-#: blocks/pattern-selection/block.json
-msgctxt "block description"
-msgid "The visitor's chosen patterns: order, remove, copy the header, the footer and the content, download, and a preview of them together."
-msgstr "Les compositions choisies par l’internaute : ordre, retrait, copie de l’entête, du pied de page et du contenu, téléchargement, et un aperçu de l’ensemble."
+#: common/includes/class-updater.php:507
+msgid "The file could not be downloaded from GitHub."
+msgstr "Le fichier n’a pas pu être téléchargé depuis GitHub."
 
-#: blocks/pattern-selection/block.json
-msgctxt "block title"
-msgid "Pattern Selection"
-msgstr "Sélection de compositions"
+#: common/includes/class-updater.php:528
+msgid "GitHub has no release with this file."
+msgstr "GitHub n’a aucune version publiée contenant ce fichier."
 
-#: blocks/pattern-selection-bar/block.json
-msgctxt "block description"
-msgid "How many patterns the visitor chose, with See selection (opens in a new tab)."
-msgstr "Le nombre de compositions choisies par l’internaute, avec Voir la sélection (ouvre un nouvel onglet)."
+#: common/includes/class-updater.php:531
+msgid "The file on GitHub is larger than expected. Download stopped."
+msgstr "Le fichier sur GitHub est plus volumineux que prévu. Téléchargement interrompu."
 
-#: blocks/pattern-selection-bar/block.json
-msgctxt "block title"
-msgid "Pattern Selection Bar"
-msgstr "Barre de sélection de compositions"
+#: common/includes/class-updater.php:539
+msgid "The downloaded file does not match its published checksum. Download stopped."
+msgstr "Le fichier téléchargé ne correspond pas à sa somme de contrôle publiée. Téléchargement interrompu."
 
-#: blocks/pattern-search/block.json
-msgctxt "block description"
-msgid "A search field for the pattern library."
-msgstr "Un champ de recherche pour la bibliothèque de compositions."
+#: common/includes/class-updater.php:594
+msgid "The update package does not match its published checksum. Update stopped."
+msgstr "Le paquet de mise à jour ne correspond pas à sa somme de contrôle publiée. Mise à jour interrompue."
 
-#: blocks/pattern-search/block.json
-msgctxt "block title"
-msgid "Pattern Search"
-msgstr "Recherche de compositions"
+#: common/includes/class-updater.php:597
+msgid "The update package does not have the expected folder. Update stopped."
+msgstr "Le paquet de mise à jour ne contient pas le dossier attendu. Mise à jour interrompue."
 
-#: blocks/pattern-preview/block.json
-msgctxt "block keyword"
-msgid "thumbnail"
-msgstr "miniature"
+#: common/includes/class-updater.php:726
+msgid "Windrose no longer uses a GitHub token: update Windrose Helm."
+msgstr "Windrose n’utilise plus de jeton GitHub : mettez à jour Windrose Helm."
 
-#: blocks/pattern-preview/block.json blocks/pattern-style/block.json
-msgctxt "block keyword"
-msgid "preview"
-msgstr "aperçu"
+#: includes/class-blocks.php:221 build/view.js:8
+msgid "Preview width"
+msgstr "Largeur de l’aperçu"
 
-#: blocks/pattern-preview/block.json
-msgctxt "block keyword"
-msgid "pattern"
-msgstr "composition"
+#: includes/class-blocks.php:222 build/view.js:8
+msgid "Wide"
+msgstr "Large"
 
-#: blocks/pattern-preview/block.json
-msgctxt "block description"
-msgid "A library pattern drawn in the visitor's chosen style: a thumbnail in a Query Loop, or large on a pattern's page."
-msgstr "Une composition de la bibliothèque générée dans le style choisi par l’internaute : une miniature dans une boucle de requête, ou en grand sur la page d’une composition."
+#: includes/class-blocks.php:223 build/view.js:8
+msgid "Phone"
+msgstr "Téléphone"
 
-#: blocks/pattern-preview/block.json
-msgctxt "block title"
+#: includes/class-blocks.php:237
+msgid "Drawing the preview…"
+msgstr "Génération de l’aperçu…"
+
+#: includes/class-blocks.php:258 build/blocks.js:1
+msgid "Copy pattern"
+msgstr "Copier la composition"
+
+#: includes/class-blocks.php:261 build/blocks.js:1 build/view.js:3
+msgid "Add to selection"
+msgstr "Ajouter à la sélection"
+
+#: includes/class-blocks.php:264 build/blocks.js:1
+msgid "View code"
+msgstr "Voir le code"
+
+#: includes/class-blocks.php:433 includes/class-content.php:185
+msgid "Kind"
+msgstr "Type"
+
+#: includes/class-blocks.php:433
+msgid "Filter by kind"
+msgstr "Filtrer par type"
+
+#: includes/class-blocks.php:433
+msgid "All kinds"
+msgstr "Tous les types"
+
+#: includes/class-blocks.php:434
+msgid "Category"
+msgstr "Catégorie"
+
+#: includes/class-blocks.php:434
+msgid "Filter by category"
+msgstr "Filtrer par catégorie"
+
+#: includes/class-blocks.php:434
+msgid "All categories"
+msgstr "Toutes les catégories"
+
+#: includes/class-blocks.php:435 includes/class-content.php:218
+msgid "Tags"
+msgstr "Étiquettes"
+
+#: includes/class-blocks.php:435
+msgid "Filter by tag"
+msgstr "Filtrer par étiquette"
+
+#: includes/class-blocks.php:435
+msgid "All tags"
+msgstr "Toutes les étiquettes"
+
+#: includes/class-blocks.php:436 includes/class-importer.php:332
+msgid "Language"
+msgstr "Langue"
+
+#: includes/class-blocks.php:436
+msgid "Filter by language"
+msgstr "Filtrer par langue"
+
+#: includes/class-blocks.php:436
+msgid "All languages"
+msgstr "Toutes les langues"
+
+#. translators: %s: a filter's value, for example restaurant
+#: includes/class-blocks.php:467
+#, php-format
+msgid "Remove the filter %s"
+msgstr "Retirer le filtre %s"
+
+#. translators: %s: the words searched
+#: includes/class-blocks.php:484
+#, php-format
+msgid "Remove the search %s"
+msgstr "Retirer la recherche %s"
+
+#: includes/class-blocks.php:493
+msgid "Active filters"
+msgstr "Filtres actifs"
+
+#: includes/class-blocks.php:496
+msgid "Clear filters"
+msgstr "Effacer les filtres"
+
+#: includes/class-blocks.php:503 includes/class-blocks.php:572
+#: build/blocks.js:1
+msgid "Filter"
+msgstr "Filtrer"
+
+#. translators: %d: number of patterns
+#: includes/class-blocks.php:543
+#, php-format
+msgid "%d pattern"
+msgid_plural "%d patterns"
+msgstr[0] "%d composition"
+msgstr[1] "%d compositions"
+
+#. translators: 1: a filter's name (Tags), 2: how many values are chosen
+#: includes/class-blocks.php:551 build/view.js:15
+#, php-format
+msgid "%1$s (%2$d)"
+msgstr "%1$s (%2$d)"
+
+#: includes/class-blocks.php:624
+msgid "Search patterns"
+msgstr "Rechercher des compositions"
+
+#: includes/class-blocks.php:637
+msgid "Search"
+msgstr "Rechercher"
+
+#: includes/class-blocks.php:710
+msgid "Make your own style with Style Mermaid"
+msgstr "Créez votre propre style avec Style Mermaid"
+
+#: includes/class-blocks.php:717
+msgid "Preview style:"
+msgstr "Style d’aperçu :"
+
+#: includes/class-blocks.php:720
+msgid "Preview style"
+msgstr "Style d’aperçu"
+
+#: includes/class-blocks.php:779
+msgid "See selection"
+msgstr "Voir la sélection"
+
+#: includes/class-blocks.php:780
+msgid "(opens in a new tab)"
+msgstr "(ouvre un nouvel onglet)"
+
+#: includes/class-blocks.php:781 build/view.js:16
+msgid "Clear"
+msgstr "Effacer"
+
+#: includes/class-blocks.php:794
+msgid "Loading your selection…"
+msgstr "Chargement de votre sélection…"
+
+#: includes/class-blocks.php:795
+msgid "Your selection needs JavaScript."
+msgstr "Votre sélection nécessite JavaScript."
+
+#: includes/class-blocks.php:809
+msgid "Back to all patterns"
+msgstr "Retour à toutes les compositions"
+
+#: includes/class-blocks.php:829
+msgid "Translation not reviewed yet"
+msgstr "Traduction pas encore relue"
+
+#. translators: 1: photographer's name, 2: license, for example CC0 1.0
+#: includes/class-blocks.php:844
+#, php-format
+msgid "Photo: %1$s, %2$s"
+msgstr "Photo : %1$s, %2$s"
+
+#. translators: %s: photographer's name
+#: includes/class-blocks.php:847
+#, php-format
+msgid "Photo: %s"
+msgstr "Photo : %s"
+
+#: includes/class-content.php:88 includes/class-content.php:541
+msgctxt "address base of the pattern library"
+msgid "patterns"
+msgstr "compositions"
+
+#: includes/class-content.php:130 includes/class-templates.php:252
+msgid "Patterns"
+msgstr "Compositions"
+
+#: includes/class-content.php:131 includes/class-importer.php:332
+msgid "Pattern"
+msgstr "Composition"
+
+#: includes/class-content.php:132 includes/class-content.php:143
+#: includes/class-templates.php:54
+msgid "Pattern Library"
+msgstr "Bibliothèque de compositions"
+
+#: includes/class-content.php:133 includes/class-content.php:134
+msgid "Add Pattern"
+msgstr "Ajouter une composition"
+
+#: includes/class-content.php:135
+msgid "Edit Pattern"
+msgstr "Modifier la composition"
+
+#: includes/class-content.php:136
+msgid "New Pattern"
+msgstr "Nouvelle composition"
+
+#: includes/class-content.php:137
+msgid "View Pattern"
+msgstr "Afficher la composition"
+
+#: includes/class-content.php:138
+msgid "View Patterns"
+msgstr "Afficher les compositions"
+
+#: includes/class-content.php:139
+msgid "Search Patterns"
+msgstr "Rechercher des compositions"
+
+#: includes/class-content.php:140
+msgid "No patterns found."
+msgstr "Aucune composition trouvée."
+
+#: includes/class-content.php:141
+msgid "No patterns found in Trash."
+msgstr "Aucune composition trouvée dans la corbeille."
+
+#: includes/class-content.php:142
+msgid "All Patterns"
+msgstr "Toutes les compositions"
+
+#: includes/class-content.php:144
+msgid "Pattern published."
+msgstr "Composition publiée."
+
+#: includes/class-content.php:145
+msgid "Pattern updated."
+msgstr "Composition mise à jour."
+
+#: includes/class-content.php:146
+msgid "Pattern reverted to draft."
+msgstr "Composition basculée en brouillon."
+
+#: includes/class-content.php:147
+msgid "Pattern scheduled."
+msgstr "Composition planifiée."
+
+#: includes/class-content.php:148
+msgid "Pattern Link"
+msgstr "Lien de la composition"
+
+#: includes/class-content.php:150
+msgid "Patterns this site offers visitors in its pattern library, to copy into their own sites."
+msgstr "Compositions que ce site propose aux internautes dans sa bibliothèque de compositions, à copier dans leurs propres sites."
+
+#: includes/class-content.php:184
+msgid "Kinds"
+msgstr "Types"
+
+#: includes/class-content.php:203
+msgid "Pattern categories"
+msgstr "Catégories de compositions"
+
+#: includes/class-content.php:204
+msgid "Pattern category"
+msgstr "Catégorie de composition"
+
+#: includes/class-content.php:205
+msgid "Categories"
+msgstr "Catégories"
+
+#: includes/class-content.php:216
+msgid "Pattern tags"
+msgstr "Étiquettes de compositions"
+
+#: includes/class-content.php:217
+msgid "Pattern tag"
+msgstr "Étiquette de composition"
+
+#: includes/class-content.php:229
+msgid "Pattern languages"
+msgstr "Langues de compositions"
+
+#: includes/class-content.php:230
+msgid "Pattern language"
+msgstr "Langue de composition"
+
+#: includes/class-content.php:231
+msgid "Languages"
+msgstr "Langues"
+
+#: includes/class-content.php:232
+msgid "The language’s own name, for example Français."
+msgstr "Le nom de la langue dans cette langue, par exemple Français."
+
+#: includes/class-content.php:233
+msgid "The language code, for example fr or pt-br."
+msgstr "Le code de la langue, par exemple fr ou pt-br."
+
+#: includes/class-content.php:354 build/view.js:12
+msgid "Header"
+msgstr "Entête"
+
+#: includes/class-content.php:355 build/view.js:12
+msgid "Footer"
+msgstr "Pied de page"
+
+#: includes/class-content.php:356
+msgid "Section"
+msgstr "Section"
+
+#: includes/class-content.php:357
+msgid "Page"
+msgstr "Page"
+
+#: includes/class-content.php:368
+msgid "Headers"
+msgstr "Entêtes"
+
+#: includes/class-content.php:369
+msgid "Footers"
+msgstr "Pieds de page"
+
+#: includes/class-content.php:370
+msgid "Sections"
+msgstr "Sections"
+
+#: includes/class-content.php:371
+msgid "Pages"
+msgstr "Pages"
+
+#: includes/class-content.php:452 includes/class-render.php:89
+msgid "(no title)"
+msgstr "(sans titre)"
+
+#: includes/class-content.php:523
+msgid "Pattern library base"
+msgstr "Préfixe de la bibliothèque de compositions"
+
+#: includes/class-content.php:542
+msgid "The library’s address, for example designs. Empty: patterns, in the site’s language (Windrose Knotboard)."
+msgstr "L’adresse de la bibliothèque, par exemple designs. Vide : compositions, dans la langue du site (Windrose Knotboard)."
+
+#: includes/class-import.php:82
+msgid "This pattern is in two of the packages chosen."
+msgstr "Cette composition se trouve dans deux des paquets choisis."
+
+#. translators: %s: pack name.
+#: includes/class-import.php:96
+#, php-format
+msgid "This key belongs to the pack %s on this site."
+msgstr "Cette clé appartient au pack %s sur ce site."
+
+#: includes/class-import.php:137
+msgid "Some patterns are no longer in their pack: choose whether they stay published or move to drafts."
+msgstr "Certaines compositions ne sont plus dans leur pack : choisissez si elles restent publiées ou passent en brouillon."
+
+#: includes/class-import.php:140
+msgid "Patterns no longer in their pack either stay published or move to drafts."
+msgstr "Les compositions qui ne sont plus dans leur pack restent publiées ou passent en brouillon."
+
+#: includes/class-import.php:326
+msgid "Content outside blocks: it would become a Classic block."
+msgstr "Contenu hors des blocs : il deviendrait un bloc Classique."
+
+#: includes/class-import.php:330 includes/class-import.php:412
+msgid "The site’s content filter would change this pattern, so it is not imported."
+msgstr "Le filtre de contenu du site modifierait cette composition : elle n’est donc pas importée."
+
+#: includes/class-import.php:502
+msgid "A picture could not be written to a temporary file."
+msgstr "Une image n’a pas pu être écrite dans un fichier temporaire."
+
+#: includes/class-import.php:558
+msgid "New"
+msgstr "Nouvelle"
+
+#: includes/class-import.php:559
+msgid "Changed"
+msgstr "Modifiée"
+
+#: includes/class-import.php:560
+msgid "Unchanged"
+msgstr "Inchangée"
+
+#: includes/class-import.php:561
+msgid "Edited on this site, will be replaced"
+msgstr "Modifiée sur ce site, sera remplacée"
+
+#: includes/class-import.php:562
+msgid "No longer in its pack"
+msgstr "N’est plus dans son pack"
+
+#: includes/class-import.php:563
+msgid "Refused"
+msgstr "Refusée"
+
+#: includes/class-import.php:564
+msgid "Moved to drafts"
+msgstr "Passée en brouillon"
+
+#: includes/class-import.php:565
+msgid "Stays published"
+msgstr "Reste publiée"
+
+#: includes/class-importer.php:55
+msgid "Pattern library package"
+msgstr "Paquet de bibliothèque de compositions"
+
+#: includes/class-importer.php:56
+msgid "Patterns for the Pattern Library from a package (zip), with their pictures, kinds, categories, tags and language (Windrose Knotboard)."
+msgstr "Compositions pour la Bibliothèque de compositions à partir d’un paquet (zip), avec leurs images, types, catégories, étiquettes et langue (Windrose Knotboard)."
+
+#: includes/class-importer.php:67 includes/class-importer.php:85
+msgid "Import into the Pattern Library"
+msgstr "Importer dans la Bibliothèque de compositions"
+
+#: includes/class-importer.php:67 includes/class-importer.php:165
+msgid "Import"
+msgstr "Importer"
+
+#: includes/class-importer.php:87
+msgid "You are not allowed to import patterns into the Pattern Library on this site."
+msgstr "Vous n’avez pas le droit d’importer des compositions dans la Bibliothèque de compositions sur ce site."
+
+#: includes/class-importer.php:109
+msgid "Choose one or more pattern library packages (zip files, one pack in one language each). Nothing changes yet: the next step shows what the import would do."
+msgstr "Choisissez un ou plusieurs paquets de bibliothèque de compositions (fichiers zip, chacun contenant un pack dans une langue). Rien ne change encore : l’étape suivante montre ce que ferait l’importation."
+
+#: includes/class-importer.php:115
+msgid "Packages"
+msgstr "Paquets"
+
+#. translators: %s: largest file size, for example 64 MB
+#: includes/class-importer.php:119
+#, php-format
+msgid "At most %s per package."
+msgstr "%s au maximum par paquet."
+
+#: includes/class-importer.php:120
+msgid "Upload and check"
+msgstr "Téléverser et vérifier"
+
+#: includes/class-importer.php:143
+msgid "Choose other packages"
+msgstr "Choisir d’autres paquets"
+
+#: includes/class-importer.php:147
+msgid "Dry run: nothing has changed yet. This is what the import will do."
+msgstr "Simulation : rien n’a encore changé. Voici ce que fera l’importation."
+
+#. translators: %d: number of patterns
+#: includes/class-importer.php:159
+#, php-format
+msgid "%d published pattern is no longer in its pack. What should happen to it?"
+msgid_plural "%d published patterns are no longer in their pack. What should happen to them?"
+msgstr[0] "%d composition publiée n’est plus dans son pack. Que doit-elle devenir ?"
+msgstr[1] "%d compositions publiées ne sont plus dans leur pack. Que doivent-elles devenir ?"
+
+#: includes/class-importer.php:161
+msgid "They stay published"
+msgstr "Elles restent publiées"
+
+#: includes/class-importer.php:162
+msgid "They move to drafts (no longer offered; their revisions are kept)"
+msgstr "Elles passent en brouillon (elles ne sont plus proposées ; leurs révisions sont conservées)"
+
+#: includes/class-importer.php:167
+msgid "Cancel and choose other packages"
+msgstr "Annuler et choisir d’autres paquets"
+
+#: includes/class-importer.php:183
+msgid "No package to import: choose them again."
+msgstr "Aucun paquet à importer : choisissez-les à nouveau."
+
+#: includes/class-importer.php:187
+msgid "Choose the packages again"
+msgstr "Choisir à nouveau les paquets"
+
+#. translators: 1: created, 2: updated, 3: unchanged, 4: moved to drafts, 5: refused, 6: pictures added
+#: includes/class-importer.php:192
+#, php-format
+msgid "Done: %1$d created, %2$d updated, %3$d unchanged, %4$d moved to drafts, %5$d refused; %6$d pictures added to the Media Library."
+msgstr "Terminé : %1$d créées, %2$d mises à jour, %3$d inchangées, %4$d passées en brouillon, %5$d refusées ; %6$d images ajoutées à la médiathèque."
+
+#: includes/class-importer.php:205
+msgid "Open the Pattern Library"
+msgstr "Ouvrir la Bibliothèque de compositions"
+
+#: includes/class-importer.php:207
+msgid "View the library"
+msgstr "Voir la bibliothèque"
+
+#. translators: %s: file name
+#: includes/class-importer.php:246
+#, php-format
+msgid "%s: not uploaded (a zip file of at most 64 MB is needed)."
+msgstr "%s : non téléversé (un fichier zip de 64 Mo au maximum est nécessaire)."
+
+#. translators: 1: file name, 2: why the file cannot be used.
+#: includes/class-importer.php:259 includes/class-package.php:347
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s : %2$s"
+
+#: includes/class-importer.php:300
+msgid "An uploaded package is missing."
+msgstr "Un paquet téléversé est manquant."
+
+#: includes/class-importer.php:332
+msgid "Pack"
+msgstr "Pack"
+
+#: includes/class-importer.php:332
+msgid "What happens"
+msgstr "Ce qui se passe"
+
+#: includes/class-network.php:53
+msgid "Pattern library"
+msgstr "Bibliothèque de compositions"
+
+#: includes/class-network.php:56
+msgid "Site administrators"
+msgstr "Administration des sites"
+
+#: includes/class-network.php:60
+msgid "Site administrators manage their site’s pattern library"
+msgstr "Les personnes qui administrent un site gèrent la bibliothèque de compositions de leur site"
+
+#: includes/class-network.php:62
+msgid "When this is off, only network administrators do (Windrose Knotboard)."
+msgstr "Si cette option est désactivée, seules les personnes qui administrent le réseau la gèrent (Windrose Knotboard)."
+
+#: includes/class-package.php:73
+msgid "PHP’s zip extension is needed to read packages."
+msgstr "L’extension zip de PHP est nécessaire pour lire les paquets."
+
+#: includes/class-package.php:77
+msgid "The file is empty, missing or larger than 64 MB."
+msgstr "Le fichier est vide, absent ou plus volumineux que 64 Mo."
+
+#: includes/class-package.php:81
+msgid "This is not a zip file."
+msgstr "Ce n’est pas un fichier zip."
+
+#: includes/class-package.php:100
+msgid "The package has no files, or too many."
+msgstr "Le paquet ne contient aucun fichier, ou trop de fichiers."
+
+#: includes/class-package.php:108
+msgid "The zip file is damaged."
+msgstr "Le fichier zip est endommagé."
+
+#. translators: %s: a file name inside the zip
+#: includes/class-package.php:119
+#, php-format
+msgid "Unexpected file in the package: %s. Packages hold knotboard.json, patterns/*.html and images only."
+msgstr "Fichier inattendu dans le paquet : %s. Les paquets contiennent uniquement knotboard.json, patterns/*.html et des images."
+
+#. translators: %s: a file name inside the zip
+#: includes/class-package.php:125
+#, php-format
+msgid "%s is too large."
+msgstr "%s est trop volumineux."
+
+#: includes/class-package.php:130
+msgid "knotboard.json is missing: this is not a pattern library package."
+msgstr "knotboard.json est absent : ce n’est pas un paquet de bibliothèque de compositions."
+
+#: includes/class-package.php:134
+msgid "knotboard.json is not a pattern library package."
+msgstr "knotboard.json n’est pas un paquet de bibliothèque de compositions."
+
+#: includes/class-package.php:137
+msgid "This package was made for another version of Windrose Knotboard: update the plugin."
+msgstr "Ce paquet a été créé pour une autre version de Windrose Knotboard : mettez à jour l’extension."
+
+#: includes/class-package.php:143
+msgid "knotboard.json needs a pack name and a language (code and direction)."
+msgstr "knotboard.json nécessite un nom de pack et une langue (code et sens d’écriture)."
+
+#: includes/class-package.php:150
+msgid "knotboard.json: categories and tags need keys and names."
+msgstr "knotboard.json : les catégories et les étiquettes nécessitent des clés et des noms."
+
+#: includes/class-package.php:222
+msgid "knotboard.json: images must be an object."
+msgstr "knotboard.json : images doit être un objet."
+
+#. translators: %s: picture name
+#: includes/class-package.php:230
+#, php-format
+msgid "Picture %s: its file is missing or misnamed."
+msgstr "Image %s : son fichier est absent ou mal nommé."
+
+#. translators: %s: picture name
+#: includes/class-package.php:236
+#, php-format
+msgid "Picture %s is damaged or not the type its name says."
+msgstr "L’image %s est endommagée ou n’est pas du type qu’indique son nom."
+
+#: includes/class-package.php:272
+msgid "knotboard.json lists no patterns."
+msgstr "knotboard.json ne liste aucune composition."
+
+#. translators: %s: pattern key
+#: includes/class-package.php:280
+#, php-format
+msgid "Pattern %s: its key is missing, misnamed or used twice."
+msgstr "Composition %s : sa clé est absente, mal nommée ou utilisée deux fois."
+
+#. translators: %s: pattern key
+#: includes/class-package.php:288
+#, php-format
+msgid "Pattern %s needs a kind (header, footer, section or page), a title, its file and reviewed (true or false)."
+msgstr "La composition %s nécessite un type (header, footer, section ou page), un titre, son fichier et reviewed (true ou false)."
+
+#. translators: %s: pattern key
+#: includes/class-package.php:293
+#, php-format
+msgid "Pattern %s: its markup is damaged."
+msgstr "Composition %s : son balisage est endommagé."
+
+#. translators: 1: pattern key, 2: field name
+#: includes/class-package.php:304
+#, php-format
+msgid "Pattern %1$s: %2$s must be a list."
+msgstr "Composition %1$s : %2$s doit être une liste."
+
+#. translators: 1: pattern key, 2: a category, tag or picture name
+#: includes/class-package.php:310
+#, php-format
+msgid "Pattern %1$s names %2$s, which the package does not describe."
+msgstr "La composition %1$s mentionne %2$s, que le paquet ne décrit pas."
+
+#. translators: %s: pattern key
+#: includes/class-package.php:319
+#, php-format
+msgid "Pattern %s holds a placeholder for a picture it does not list."
+msgstr "La composition %s contient un espace réservé pour une image qu’elle ne liste pas."
+
+#: includes/class-plugin.php:87
+msgid "Where this website offers its pattern library, the patterns a visitor chooses and the style they pick for the previews are kept in their own browser (local storage), so they are still there on their next visit. This is not a cookie and it is never stored on this website."
+msgstr "Là où ce site propose sa bibliothèque de compositions, les compositions choisies par l’internaute et le style retenu pour les aperçus sont conservés dans son propre navigateur (stockage local), pour être toujours là lors de sa prochaine visite. Ce n’est pas un cookie et ce n’est jamais stocké sur ce site."
+
+#: includes/class-plugin.php:88
+msgid "To show the chosen patterns in a style, their list and the chosen style are sent to this website, which draws the preview with sample text and stores nothing. To limit how often one connection can ask for previews, a keyed hash of the visitor’s IP address (not the address itself) and a counter are kept for one hour (Windrose Livery). Copying and downloading happen in the visitor’s browser."
+msgstr "Pour afficher les compositions choisies dans un style, leur liste et le style choisi sont envoyés à ce site, qui génère l’aperçu avec un texte d’exemple et ne stocke rien. Pour limiter la fréquence à laquelle une même connexion peut demander des aperçus, une empreinte à clé de l’adresse IP de l’internaute (pas l’adresse elle-même) et un compteur sont conservés pendant une heure (Windrose Livery). La copie et le téléchargement ont lieu dans le navigateur de l’internaute."
+
+#: includes/class-plugin.php:89
+msgid "Copied patterns keep their pictures at this website’s address until the visitor uploads them into their own site’s Media Library: until then, their site and the browsers showing their pages load these pictures from this website, which receives the usual request details (IP address, browser)."
+msgstr "Les compositions copiées gardent leurs images à l’adresse de ce site jusqu’à ce que l’internaute les téléverse dans la médiathèque de son propre site : d’ici là, son site et les navigateurs qui affichent ses pages chargent ces images depuis ce site, qui reçoit les informations habituelles de la requête (adresse IP, navigateur)."
+
+#: includes/class-plugin.php:90
+msgid "Windrose Knotboard"
+msgstr "Windrose Knotboard"
+
+#: includes/class-rest.php:180
+msgid "This style does not exist."
+msgstr "Ce style n’existe pas."
+
+#: includes/class-rest.php:189
+msgid "The pattern library needs Windrose Livery 0.7 or later."
+msgstr "La bibliothèque de compositions nécessite Windrose Livery 0.7 ou une version ultérieure."
+
+#: includes/class-templates.php:55
+msgid "The pattern library: filters, the patterns and the selection bar (Windrose Knotboard)."
+msgstr "La bibliothèque de compositions : filtres, compositions et barre de sélection (Windrose Knotboard)."
+
+#: includes/class-templates.php:62
+msgid "Pattern Library: single pattern"
+msgstr "Bibliothèque de compositions : composition seule"
+
+#: includes/class-templates.php:63
+msgid "One pattern of the library, with its preview and its buttons (Windrose Knotboard)."
+msgstr "Une composition de la bibliothèque, avec son aperçu et ses boutons (Windrose Knotboard)."
+
+#: includes/class-templates.php:71
+msgid "Pattern Library: selection"
+msgstr "Bibliothèque de compositions : sélection"
+
+#: includes/class-templates.php:72
+msgid "A visitor’s selection: the chosen patterns together, to copy or download (Windrose Knotboard)."
+msgstr "La sélection de l’internaute : les compositions choisies réunies, à copier ou à télécharger (Windrose Knotboard)."
+
+#: includes/class-templates.php:79
+msgid "Pattern Library grid"
+msgstr "Grille de la bibliothèque de compositions"
+
+#: includes/class-templates.php:80
+msgid "A grid of the pattern library’s patterns, with their buttons."
+msgstr "Une grille des compositions de la bibliothèque, avec leurs boutons."
+
+#: includes/class-templates.php:240
+msgid "No pattern matches these filters."
+msgstr "Aucune composition ne correspond à ces filtres."
+
+#: includes/class-templates.php:253
+msgid "Choose patterns, see them in the style you like, and copy them into your own site: they take your site’s colors and fonts."
+msgstr "Choisissez des compositions, voyez-les dans le style qui vous plaît et copiez-les dans votre propre site : elles prennent les couleurs et les polices de votre site."
+
+#: includes/class-templates.php:297 build/view.js:8
+msgid "Your selection"
+msgstr "Votre sélection"
+
+#: includes/class-templates.php:298
+msgid "Your chosen patterns together, in the style you like. Change their order, remove some, then copy the header, the footer and the content into your own site."
+msgstr "Les compositions que vous avez choisies, réunies dans le style qui vous plaît. Changez leur ordre, retirez-en certaines, puis copiez l’entête, le pied de page et le contenu dans votre propre site."
+
+#: build/blocks.js:1
+msgid "Preview"
+msgstr "Aperçu"
+
+#: build/blocks.js:1
+msgid "Size"
+msgstr "Taille"
+
+#: build/blocks.js:1
+msgid "Thumbnail (for a list of patterns)"
+msgstr "Miniature (pour une liste de compositions)"
+
+#: build/blocks.js:1
+msgid "Large, with Wide and Phone (for a pattern’s page)"
+msgstr "Grand format, avec Large et Téléphone (pour la page d’une composition)"
+
+#: build/blocks.js:1
 msgid "Pattern Preview"
 msgstr "Aperçu de composition"
 
-#: blocks/pattern-notes/block.json
-msgctxt "block keyword"
-msgid "photo"
-msgstr "photo"
+#: build/blocks.js:1
+msgid "The pattern, drawn in the style the visitor chooses."
+msgstr "La composition, générée dans le style choisi par l’internaute."
 
-#: blocks/pattern-notes/block.json
-msgctxt "block keyword"
-msgid "translation"
-msgstr "traduction"
+#: build/blocks.js:1
+msgid "Needs Windrose Livery 0.7 or later."
+msgstr "Nécessite Windrose Livery 0.7 ou une version ultérieure."
 
-#: blocks/pattern-notes/block.json
-msgctxt "block keyword"
-msgid "credits"
-msgstr "crédits"
+#: build/blocks.js:1
+msgid "Buttons"
+msgstr "Boutons"
 
-#: blocks/pattern-notes/block.json
-msgctxt "block description"
-msgid "Notes on a library pattern: a translation not reviewed yet, and the credits of its photos."
-msgstr "Notes sur une composition de la bibliothèque : une traduction pas encore relue, et les crédits de ses photos."
-
-#: blocks/pattern-notes/block.json
-msgctxt "block title"
-msgid "Pattern Notes"
-msgstr "Notes de composition"
-
-#: blocks/pattern-filters/block.json blocks/pattern-search/block.json
-msgctxt "block keyword"
-msgid "search"
-msgstr "recherche"
-
-#: blocks/pattern-filters/block.json
-msgctxt "block description"
-msgid "The library's search and filters in one row, with one Filter button. Holds Pattern Search and Pattern Filter blocks."
-msgstr "La recherche et les filtres de la bibliothèque sur une seule ligne, avec un seul bouton Filtrer. Contient des blocs Recherche de compositions et Filtre de compositions."
-
-#: blocks/pattern-filters/block.json
-msgctxt "block title"
-msgid "Pattern Filters"
-msgstr "Filtres de compositions"
-
-#: blocks/pattern-filter/block.json
-msgctxt "block keyword"
-msgid "kind"
-msgstr "type"
-
-#: blocks/pattern-filter/block.json
-msgctxt "block keyword"
-msgid "language"
-msgstr "langue"
-
-#: blocks/pattern-filter/block.json
-msgctxt "block keyword"
-msgid "tag"
-msgstr "étiquette"
-
-#: blocks/pattern-filter/block.json
-msgctxt "block keyword"
-msgid "category"
-msgstr "catégorie"
-
-#: blocks/pattern-filter/block.json blocks/pattern-filters/block.json
-msgctxt "block keyword"
-msgid "filter"
-msgstr "filtre"
-
-#: blocks/pattern-filter/block.json
-msgctxt "block description"
-msgid "Filters the pattern library by kind, category, tag or language, several values at once: a button with checkboxes (in Pattern Filters), links, or a cloud. Shown with two values or more."
-msgstr "Filtre la bibliothèque de compositions par type, catégorie, étiquette ou langue, avec plusieurs valeurs à la fois : un bouton avec des cases à cocher (dans Filtres de compositions), des liens ou un nuage. Affiché à partir de deux valeurs."
-
-#: blocks/pattern-filter/block.json
-msgctxt "block title"
-msgid "Pattern Filter"
-msgstr "Filtre de compositions"
-
-#: blocks/pattern-back/block.json blocks/pattern-filters/block.json
-msgctxt "block keyword"
-msgid "library"
-msgstr "bibliothèque"
-
-#: blocks/pattern-back/block.json
-msgctxt "block keyword"
-msgid "back"
-msgstr "retour"
-
-#: blocks/pattern-back/block.json
-msgctxt "block description"
-msgid "A link back to the pattern library."
-msgstr "Un lien de retour vers la bibliothèque de compositions."
-
-#: blocks/pattern-back/block.json
-msgctxt "block title"
-msgid "Pattern Library Link"
-msgstr "Lien vers la bibliothèque de compositions"
-
-#: blocks/pattern-actions/block.json
-msgctxt "block keyword"
-msgid "code"
-msgstr "code"
-
-#: blocks/pattern-actions/block.json blocks/pattern-selection-bar/block.json
-#: blocks/pattern-selection/block.json
-msgctxt "block keyword"
-msgid "selection"
-msgstr "sélection"
-
-#: blocks/pattern-actions/block.json blocks/pattern-selection/block.json
-msgctxt "block keyword"
-msgid "copy"
-msgstr "copier"
-
-#: blocks/pattern-actions/block.json
-msgctxt "block description"
-msgid "Copy pattern, Add to selection and View code for a library pattern."
-msgstr "Copier la composition, Ajouter à la sélection et Voir le code pour une composition de la bibliothèque."
-
-#: blocks/pattern-actions/block.json
-msgctxt "block title"
+#: build/blocks.js:1
 msgid "Pattern Actions"
 msgstr "Actions de composition"
 
-#: build/view.js:16
-msgid "Click again to remove every pattern from your selection."
-msgstr "Cliquez à nouveau pour retirer toutes les compositions de votre sélection."
+#: build/blocks.js:1
+msgid "No button"
+msgstr "Aucun bouton"
 
-#: build/view.js:16
-msgid "Click again to clear"
-msgstr "Cliquez à nouveau pour effacer"
+#: build/blocks.js:1
+msgid "Kind filter"
+msgstr "Filtre de type"
 
-#: build/view.js:16
-msgid "Find…"
-msgstr "Chercher…"
+#: build/blocks.js:1
+msgid "Category filter"
+msgstr "Filtre de catégorie"
 
-#. translators: %s: a filter's name (Tags)
-#: build/view.js:16
-msgid "Find in %s"
-msgstr "Chercher dans %s"
+#: build/blocks.js:1
+msgid "Tag filter"
+msgstr "Filtre d’étiquette"
 
-#. translators: %s: style name
-#: build/view.js:14
-msgid "Previews in the style %s."
-msgstr "Aperçus dans le style %s."
+#: build/blocks.js:1
+msgid "Language filter"
+msgstr "Filtre de langue"
 
-#. translators: %s: the name of the style the visitor is making in Style
-#. Mermaid
-#: build/view.js:13
-msgid "%s (from Style Mermaid)"
-msgstr "%s (de Style Mermaid)"
+#: build/blocks.js:1
+msgid "Filter by"
+msgstr "Filtrer par"
 
-#: build/view.js:12
-msgid "Some patterns are no longer offered and left your selection."
-msgstr "Certaines compositions ne sont plus proposées et ont été retirées de votre sélection."
+#: build/blocks.js:1
+msgid "Show as"
+msgstr "Afficher sous forme de"
 
-#: build/view.js:12
-msgid "Copy content"
-msgstr "Copier le contenu"
+#: build/blocks.js:1
+msgid "Button with checkboxes"
+msgstr "Bouton avec cases à cocher"
 
-#: build/view.js:12
-msgid "Content"
-msgstr "Contenu"
+#: build/blocks.js:1
+msgid "Links"
+msgstr "Liens"
 
-#: build/view.js:12
-msgid "Template parts"
-msgstr "Éléments de modèles"
+#: build/blocks.js:1
+msgid "Cloud (bigger when more patterns use it)"
+msgstr "Nuage (plus grand quand davantage de compositions l’utilisent)"
 
-#: build/view.js:12
-msgid "Copy footer"
-msgstr "Copier le pied de page"
+#: build/blocks.js:1
+msgid "Links to the patterns of each language (shown once there are two languages or more)."
+msgstr "Liens vers les compositions de chaque langue (affichés dès qu’il y a au moins deux langues)."
 
-#: build/view.js:12
-msgid "Copy header"
-msgstr "Copier l’entête"
+#: build/blocks.js:1
+msgid "Links that narrow the library."
+msgstr "Liens qui restreignent la bibliothèque."
 
-#: build/view.js:12
-msgid "Choose patterns in the library"
-msgstr "Choisir des compositions dans la bibliothèque"
+#: build/blocks.js:1
+msgid "Pattern Search"
+msgstr "Recherche de compositions"
 
-#: build/view.js:12 build/view.js:16
-msgid "Your selection is empty."
-msgstr "Votre sélection est vide."
+#: build/blocks.js:1
+msgid "A search field for the library."
+msgstr "Un champ de recherche pour la bibliothèque."
 
-#: build/view.js:12
-msgid "None chosen."
-msgstr "Aucun choix."
+#: build/blocks.js:1
+msgid "Pattern Preview Style"
+msgstr "Style d’aperçu des compositions"
 
-#: build/view.js:12
-msgid "Choose one in the library"
-msgstr "Choisir dans la bibliothèque"
+#: build/blocks.js:1
+msgid "Visitors choose the style of the previews."
+msgstr "Les internautes choisissent le style des aperçus."
 
-#. translators: %s: pattern title
-#: build/view.js:11
-msgid "Remove: %s"
-msgstr "Retirer : %s"
+#: build/blocks.js:1
+msgid "Pattern Selection Bar"
+msgstr "Barre de sélection de compositions"
 
-#. translators: %s: pattern title
-#: build/view.js:10
-msgid "Move down: %s"
-msgstr "Descendre : %s"
+#: build/blocks.js:1
+msgid "The visitor’s number of chosen patterns and See selection (opens in a new tab). Hidden while the selection is empty."
+msgstr "Le nombre de compositions choisies par l’internaute et Voir la sélection (ouvre un nouvel onglet). Masquée tant que la sélection est vide."
 
-#. translators: %s: pattern title
-#: build/view.js:9
-msgid "Move up: %s"
-msgstr "Monter : %s"
+#: build/blocks.js:1
+msgid "Pattern Selection"
+msgstr "Sélection de compositions"
 
-#: build/view.js:8
-msgid "Where to paste it: in a new page of your site, click in the empty paragraph, then paste. Or download the file and import it in your Site Editor, Patterns (Import pattern from JSON): it is then in your inserter."
-msgstr "Où le coller : dans une nouvelle page de votre site, cliquez dans le paragraphe vide, puis collez. Ou téléchargez le fichier et importez-le dans votre éditeur de site, Compositions (« Importer une composition depuis un JSON ») : la composition se trouve alors dans votre outil d’insertion."
+#: build/blocks.js:1
+msgid "The visitor’s chosen patterns: order, remove, Copy header, Copy footer, Copy content, Download, and a preview of them together."
+msgstr "Les compositions choisies par l’internaute : ordre, retrait, Copier l’entête, Copier le pied de page, Copier le contenu, Télécharger, et un aperçu de l’ensemble."
 
-#: build/view.js:8
-msgid "Where to paste it: in your Site Editor, Patterns, Template parts, Footer. Open it, select all of its blocks, then paste. Or download the file and import it in Patterns (Import pattern from JSON)."
-msgstr "Où le coller : dans votre éditeur de site, Compositions, Éléments de modèles, Pied de page. Ouvrez-le, sélectionnez tous ses blocs, puis collez. Ou téléchargez le fichier et importez-le dans Compositions (« Importer une composition depuis un JSON »)."
+#: build/blocks.js:1
+msgid "Pattern Library Link"
+msgstr "Lien vers la bibliothèque de compositions"
 
-#: build/view.js:8
-msgid "Where to paste it: in your Site Editor, Patterns, Template parts, Header. Open it, select all of its blocks, then paste. Or download the file and import it in Patterns (Import pattern from JSON)."
-msgstr "Où le coller : dans votre éditeur de site, Compositions, Éléments de modèles, Entête. Ouvrez-le, sélectionnez tous ses blocs, puis collez. Ou téléchargez le fichier et importez-le dans Compositions (« Importer une composition depuis un JSON »)."
+#: build/blocks.js:1
+msgid "Back to all patterns."
+msgstr "Retour à toutes les compositions."
 
-#: build/view.js:8
-msgid "Download"
-msgstr "Télécharger"
+#: build/blocks.js:1
+msgid "Pattern Filters"
+msgstr "Filtres de compositions"
 
-#: build/view.js:8
-msgid "Your browser did not allow copying: download the pattern file instead."
-msgstr "Votre navigateur n’a pas autorisé la copie : téléchargez plutôt le fichier de composition."
+#: build/blocks.js:1
+msgid "Then a Filter button."
+msgstr "Puis un bouton Filtrer."
 
-#: build/view.js:8
-msgid "The content is copied."
-msgstr "Le contenu est copié."
+#: build/blocks.js:1
+msgid "Settings"
+msgstr "Réglages"
 
-#: build/view.js:8
-msgid "The footer is copied."
-msgstr "Le pied de page est copié."
+#: build/blocks.js:1
+msgid "Show photo credits"
+msgstr "Afficher les crédits photo"
 
-#: build/view.js:8
-msgid "The header is copied."
-msgstr "L’entête est copié."
+#: build/blocks.js:1
+msgid "Pattern Notes"
+msgstr "Notes de composition"
 
-#: build/view.js:8
-msgid "The pattern file is in your downloads."
-msgstr "Le fichier de composition se trouve dans vos téléchargements."
+#: build/blocks.js:1
+msgid "“Translation not reviewed yet” when it applies, and who took its photos."
+msgstr "« Traduction pas encore relue » le cas échéant, et la personne qui a pris ses photos."
 
-#: build/view.js:8
-msgid "Page from the pattern library"
-msgstr "Page issue de la bibliothèque de compositions"
+#: build/blocks.js:1
+msgid "“Translation not reviewed yet” when it applies."
+msgstr "« Traduction pas encore relue » le cas échéant."
 
-#. translators: %d: number of patterns
-#: build/view.js:8
-msgid "%d pattern in your selection."
-msgid_plural "%d patterns in your selection."
-msgstr[0] "%d composition dans votre sélection."
-msgstr[1] "%d compositions dans votre sélection."
+#: build/view.js:1
+msgid "Its pictures still come from this library: on your site, select each picture and click Upload to Media Library, or Replace."
+msgstr "Ses images viennent encore de cette bibliothèque : sur votre site, sélectionnez chaque image et cliquez sur Téléverser vers la médiathèque, ou sur Remplacer."
 
-#: build/view.js:7
-msgid "Close"
-msgstr "Fermer"
-
-#: build/view.js:7
-msgid "Copy code"
-msgstr "Copier le code"
-
-#: build/view.js:7
-msgid "Your browser did not allow copying: select the code and copy it."
-msgstr "Votre navigateur n’a pas autorisé la copie : sélectionnez le code et copiez-le."
-
-#: build/view.js:7
-msgid "The pattern is copied. Paste it in your page."
-msgstr "La composition est copiée. Collez-la dans votre page."
-
-#: build/view.js:7
-msgid "Block markup"
-msgstr "Balisage des blocs"
+#: build/view.js:1
+msgid "Its pictures still come from this library: on your site, click Upload under External media in the publish panel, or select a picture and click Upload to Media Library (or Replace)."
+msgstr "Ses images viennent encore de cette bibliothèque : sur votre site, cliquez sur Téléverser sous Média externe dans le panneau de publication, ou sélectionnez une image et cliquez sur Téléverser vers la médiathèque (ou sur Remplacer)."
 
 #. translators: %s: pattern title
-#: build/view.js:7 build/view.js:12
-msgid "%s left your selection."
-msgstr "La composition %s a été retirée de votre sélection."
+#: build/view.js:2
+msgid "Preview: %s"
+msgstr "Aperçu : %s"
 
-#. translators: %s: pattern title
-#: build/view.js:6
-msgid "%s is in your selection."
-msgstr "La composition %s est dans votre sélection."
+#: build/view.js:2
+msgid "No preview."
+msgstr "Aucun aperçu."
+
+#. translators: %s: reason
+#: build/view.js:3
+msgid "The preview could not be drawn (%s)."
+msgstr "L’aperçu n’a pas pu être généré (%s)."
+
+#: build/view.js:3
+msgid "In selection"
+msgstr "Dans la sélection"
+
+#: build/view.js:3
+msgid "Copied"
+msgstr "Copié"
 
 #: build/view.js:3
 msgid "Your browser did not allow copying: use View code."
@@ -390,940 +993,357 @@ msgstr "Votre navigateur n’a pas autorisé la copie : utilisez Voir le code."
 msgid "%s is copied. Paste it in your page."
 msgstr "La composition %s est copiée. Collez-la dans votre page."
 
-#: build/view.js:3
-msgid "Copied"
-msgstr "Copié"
-
-#: build/view.js:3
-msgid "In selection"
-msgstr "Dans la sélection"
-
-#. translators: %s: reason
-#: build/view.js:3
-msgid "The preview could not be drawn (%s)."
-msgstr "L’aperçu n’a pas pu être généré (%s)."
-
-#: build/view.js:2
-msgid "No preview."
-msgstr "Aucun aperçu."
+#. translators: 1: sentence saying the pattern is copied, 2: sentence about its pictures.
+#: build/view.js:5
+msgid "%1$s %2$s"
+msgstr "%1$s %2$s"
 
 #. translators: %s: pattern title
-#: build/view.js:2
-msgid "Preview: %s"
-msgstr "Aperçu : %s"
+#: build/view.js:6
+msgid "%s is in your selection."
+msgstr "La composition %s est dans votre sélection."
 
-#: build/view.js:1
-msgid "Its pictures still come from this library: on your site, click Upload under External media in the publish panel, or select a picture and click Upload to Media Library (or Replace)."
-msgstr "Ses images viennent encore de cette bibliothèque : sur votre site, cliquez sur Téléverser sous Média externe dans le panneau de publication, ou sélectionnez une image et cliquez sur Téléverser vers la médiathèque (ou sur Remplacer)."
+#. translators: %s: pattern title
+#: build/view.js:7 build/view.js:12
+msgid "%s left your selection."
+msgstr "La composition %s a été retirée de votre sélection."
 
-#: build/view.js:1
-msgid "Its pictures still come from this library: on your site, select each picture and click Upload to Media Library, or Replace."
-msgstr "Ses images viennent encore de cette bibliothèque : sur votre site, sélectionnez chaque image et cliquez sur Téléverser vers la médiathèque, ou sur Remplacer."
+#: build/view.js:7
+msgid "Block markup"
+msgstr "Balisage des blocs"
 
-#: build/blocks.js:1
-msgid "“Translation not reviewed yet” when it applies."
-msgstr "« Traduction pas encore relue » le cas échéant."
+#: build/view.js:7
+msgid "The pattern is copied. Paste it in your page."
+msgstr "La composition est copiée. Collez-la dans votre page."
 
-#: build/blocks.js:1
-msgid "“Translation not reviewed yet” when it applies, and who took its photos."
-msgstr "« Traduction pas encore relue » le cas échéant, et la personne qui a pris ses photos."
+#: build/view.js:7
+msgid "Your browser did not allow copying: select the code and copy it."
+msgstr "Votre navigateur n’a pas autorisé la copie : sélectionnez le code et copiez-le."
 
-#: build/blocks.js:1
-msgid "Pattern Notes"
-msgstr "Notes de composition"
+#: build/view.js:7
+msgid "Copy code"
+msgstr "Copier le code"
 
-#: build/blocks.js:1
-msgid "Show photo credits"
-msgstr "Afficher les crédits photo"
+#: build/view.js:7
+msgid "Close"
+msgstr "Fermer"
 
-#: build/blocks.js:1
-msgid "Settings"
-msgstr "Réglages"
+#. translators: %d: number of patterns
+#: build/view.js:8
+msgid "%d pattern in your selection."
+msgid_plural "%d patterns in your selection."
+msgstr[0] "%d composition dans votre sélection."
+msgstr[1] "%d compositions dans votre sélection."
 
-#: build/blocks.js:1
-msgid "Then a Filter button."
-msgstr "Puis un bouton Filtrer."
+#: build/view.js:8
+msgid "Page from the pattern library"
+msgstr "Page issue de la bibliothèque de compositions"
 
-#: build/blocks.js:1
-msgid "Pattern Filters"
-msgstr "Filtres de compositions"
+#: build/view.js:8
+msgid "The pattern file is in your downloads."
+msgstr "Le fichier de composition se trouve dans vos téléchargements."
 
-#: build/blocks.js:1
-msgid "Back to all patterns."
-msgstr "Retour à toutes les compositions."
+#: build/view.js:8
+msgid "The header is copied."
+msgstr "L’entête est copié."
 
-#: build/blocks.js:1
-msgid "Pattern Library Link"
-msgstr "Lien vers la bibliothèque de compositions"
+#: build/view.js:8
+msgid "The footer is copied."
+msgstr "Le pied de page est copié."
 
-#: build/blocks.js:1
-msgid "The visitor’s chosen patterns: order, remove, Copy header, Copy footer, Copy content, Download, and a preview of them together."
-msgstr "Les compositions choisies par l’internaute : ordre, retrait, Copier l’entête, Copier le pied de page, Copier le contenu, Télécharger, et un aperçu de l’ensemble."
+#: build/view.js:8
+msgid "The content is copied."
+msgstr "Le contenu est copié."
 
-#: build/blocks.js:1
-msgid "Pattern Selection"
-msgstr "Sélection de compositions"
+#: build/view.js:8
+msgid "Your browser did not allow copying: download the pattern file instead."
+msgstr "Votre navigateur n’a pas autorisé la copie : téléchargez plutôt le fichier de composition."
 
-#: build/blocks.js:1
-msgid "The visitor’s number of chosen patterns and See selection (opens in a new tab). Hidden while the selection is empty."
-msgstr "Le nombre de compositions choisies par l’internaute et Voir la sélection (ouvre un nouvel onglet). Masquée tant que la sélection est vide."
+#: build/view.js:8
+msgid "Download"
+msgstr "Télécharger"
 
-#: build/blocks.js:1
-msgid "Pattern Selection Bar"
-msgstr "Barre de sélection de compositions"
+#: build/view.js:8
+msgid "Where to paste it: in your Site Editor, Patterns, Template parts, Header. Open it, select all of its blocks, then paste. Or download the file and import it in Patterns (Import pattern from JSON)."
+msgstr "Où le coller : dans votre éditeur de site, Compositions, Éléments de modèles, Entête. Ouvrez-le, sélectionnez tous ses blocs, puis collez. Ou téléchargez le fichier et importez-le dans Compositions (« Importer une composition depuis un JSON »)."
 
-#: build/blocks.js:1
-msgid "Visitors choose the style of the previews."
-msgstr "Les internautes choisissent le style des aperçus."
+#: build/view.js:8
+msgid "Where to paste it: in your Site Editor, Patterns, Template parts, Footer. Open it, select all of its blocks, then paste. Or download the file and import it in Patterns (Import pattern from JSON)."
+msgstr "Où le coller : dans votre éditeur de site, Compositions, Éléments de modèles, Pied de page. Ouvrez-le, sélectionnez tous ses blocs, puis collez. Ou téléchargez le fichier et importez-le dans Compositions (« Importer une composition depuis un JSON »)."
 
-#: build/blocks.js:1
-msgid "Pattern Preview Style"
-msgstr "Style d’aperçu des compositions"
+#: build/view.js:8
+msgid "Where to paste it: in a new page of your site, click in the empty paragraph, then paste. Or download the file and import it in your Site Editor, Patterns (Import pattern from JSON): it is then in your inserter."
+msgstr "Où le coller : dans une nouvelle page de votre site, cliquez dans le paragraphe vide, puis collez. Ou téléchargez le fichier et importez-le dans votre éditeur de site, Compositions (« Importer une composition depuis un JSON ») : la composition se trouve alors dans votre outil d’insertion."
 
-#: build/blocks.js:1
-msgid "A search field for the library."
-msgstr "Un champ de recherche pour la bibliothèque."
+#. translators: %s: pattern title
+#: build/view.js:9
+msgid "Move up: %s"
+msgstr "Monter : %s"
 
-#: build/blocks.js:1
-msgid "Pattern Search"
-msgstr "Recherche de compositions"
+#. translators: %s: pattern title
+#: build/view.js:10
+msgid "Move down: %s"
+msgstr "Descendre : %s"
 
-#: build/blocks.js:1
-msgid "Links that narrow the library."
-msgstr "Liens qui restreignent la bibliothèque."
+#. translators: %s: pattern title
+#: build/view.js:11
+msgid "Remove: %s"
+msgstr "Retirer : %s"
 
-#: build/blocks.js:1
-msgid "Links to the patterns of each language (shown once there are two languages or more)."
-msgstr "Liens vers les compositions de chaque langue (affichés dès qu’il y a au moins deux langues)."
+#: build/view.js:12
+msgid "Choose one in the library"
+msgstr "Choisir dans la bibliothèque"
 
-#: build/blocks.js:1
-msgid "Cloud (bigger when more patterns use it)"
-msgstr "Nuage (plus grand quand davantage de compositions l’utilisent)"
+#: build/view.js:12
+msgid "None chosen."
+msgstr "Aucun choix."
 
-#: build/blocks.js:1
-msgid "Links"
-msgstr "Liens"
+#: build/view.js:12 build/view.js:16
+msgid "Your selection is empty."
+msgstr "Votre sélection est vide."
 
-#: build/blocks.js:1
-msgid "Button with checkboxes"
-msgstr "Bouton avec cases à cocher"
+#: build/view.js:12
+msgid "Choose patterns in the library"
+msgstr "Choisir des compositions dans la bibliothèque"
 
-#: build/blocks.js:1
-msgid "Show as"
-msgstr "Afficher sous forme de"
+#: build/view.js:12
+msgid "Copy header"
+msgstr "Copier l’entête"
 
-#: build/blocks.js:1
-msgid "Filter by"
-msgstr "Filtrer par"
+#: build/view.js:12
+msgid "Copy footer"
+msgstr "Copier le pied de page"
 
-#: build/blocks.js:1
-msgid "Language filter"
-msgstr "Filtre de langue"
+#: build/view.js:12
+msgid "Template parts"
+msgstr "Éléments de modèles"
 
-#: build/blocks.js:1
-msgid "Tag filter"
-msgstr "Filtre d’étiquette"
+#: build/view.js:12
+msgid "Content"
+msgstr "Contenu"
 
-#: build/blocks.js:1
-msgid "Category filter"
-msgstr "Filtre de catégorie"
+#: build/view.js:12
+msgid "Copy content"
+msgstr "Copier le contenu"
 
-#: build/blocks.js:1
-msgid "Kind filter"
-msgstr "Filtre de type"
+#: build/view.js:12
+msgid "Some patterns are no longer offered and left your selection."
+msgstr "Certaines compositions ne sont plus proposées et ont été retirées de votre sélection."
 
-#: build/blocks.js:1
-msgid "No button"
-msgstr "Aucun bouton"
+#. translators: %s: the name of the style the visitor is making in Style Mermaid
+#: build/view.js:13
+msgid "%s (from Style Mermaid)"
+msgstr "%s (de Style Mermaid)"
 
-#: build/blocks.js:1
+#. translators: %s: style name
+#: build/view.js:14
+msgid "Previews in the style %s."
+msgstr "Aperçus dans le style %s."
+
+#. translators: %s: a filter's name (Tags)
+#: build/view.js:16
+msgid "Find in %s"
+msgstr "Chercher dans %s"
+
+#: build/view.js:16
+msgid "Find…"
+msgstr "Chercher…"
+
+#: build/view.js:16
+msgid "Click again to clear"
+msgstr "Cliquez à nouveau pour effacer"
+
+#: build/view.js:16
+msgid "Click again to remove every pattern from your selection."
+msgstr "Cliquez à nouveau pour retirer toutes les compositions de votre sélection."
+
+#: blocks/pattern-actions/block.json
+msgctxt "block title"
 msgid "Pattern Actions"
 msgstr "Actions de composition"
 
-#: build/blocks.js:1
-msgid "Buttons"
-msgstr "Boutons"
+#: blocks/pattern-actions/block.json
+msgctxt "block description"
+msgid "Copy pattern, Add to selection and View code for a library pattern."
+msgstr "Copier la composition, Ajouter à la sélection et Voir le code pour une composition de la bibliothèque."
 
-#: build/blocks.js:1
-msgid "Needs Windrose Livery 0.7 or later."
-msgstr "Nécessite Windrose Livery 0.7 ou une version ultérieure."
+#: blocks/pattern-actions/block.json blocks/pattern-selection/block.json
+msgctxt "block keyword"
+msgid "copy"
+msgstr "copier"
 
-#: build/blocks.js:1
-msgid "The pattern, drawn in the style the visitor chooses."
-msgstr "La composition, générée dans le style choisi par l’internaute."
+#: blocks/pattern-actions/block.json blocks/pattern-selection-bar/block.json
+#: blocks/pattern-selection/block.json
+msgctxt "block keyword"
+msgid "selection"
+msgstr "sélection"
 
-#: build/blocks.js:1
+#: blocks/pattern-actions/block.json
+msgctxt "block keyword"
+msgid "code"
+msgstr "code"
+
+#: blocks/pattern-back/block.json
+msgctxt "block title"
+msgid "Pattern Library Link"
+msgstr "Lien vers la bibliothèque de compositions"
+
+#: blocks/pattern-back/block.json
+msgctxt "block description"
+msgid "A link back to the pattern library."
+msgstr "Un lien de retour vers la bibliothèque de compositions."
+
+#: blocks/pattern-back/block.json
+msgctxt "block keyword"
+msgid "back"
+msgstr "retour"
+
+#: blocks/pattern-back/block.json blocks/pattern-filters/block.json
+msgctxt "block keyword"
+msgid "library"
+msgstr "bibliothèque"
+
+#: blocks/pattern-filter/block.json
+msgctxt "block title"
+msgid "Pattern Filter"
+msgstr "Filtre de compositions"
+
+#: blocks/pattern-filter/block.json
+msgctxt "block description"
+msgid "Filters the pattern library by kind, category, tag or language, several values at once: a button with checkboxes (in Pattern Filters), links, or a cloud. Shown with two values or more."
+msgstr "Filtre la bibliothèque de compositions par type, catégorie, étiquette ou langue, avec plusieurs valeurs à la fois : un bouton avec des cases à cocher (dans Filtres de compositions), des liens ou un nuage. Affiché à partir de deux valeurs."
+
+#: blocks/pattern-filter/block.json blocks/pattern-filters/block.json
+msgctxt "block keyword"
+msgid "filter"
+msgstr "filtre"
+
+#: blocks/pattern-filter/block.json
+msgctxt "block keyword"
+msgid "category"
+msgstr "catégorie"
+
+#: blocks/pattern-filter/block.json
+msgctxt "block keyword"
+msgid "tag"
+msgstr "étiquette"
+
+#: blocks/pattern-filter/block.json
+msgctxt "block keyword"
+msgid "language"
+msgstr "langue"
+
+#: blocks/pattern-filter/block.json
+msgctxt "block keyword"
+msgid "kind"
+msgstr "type"
+
+#: blocks/pattern-filters/block.json
+msgctxt "block title"
+msgid "Pattern Filters"
+msgstr "Filtres de compositions"
+
+#: blocks/pattern-filters/block.json
+msgctxt "block description"
+msgid "The library's search and filters in one row, with one Filter button. Holds Pattern Search and Pattern Filter blocks."
+msgstr "La recherche et les filtres de la bibliothèque sur une seule ligne, avec un seul bouton Filtrer. Contient des blocs Recherche de compositions et Filtre de compositions."
+
+#: blocks/pattern-filters/block.json blocks/pattern-search/block.json
+msgctxt "block keyword"
+msgid "search"
+msgstr "recherche"
+
+#: blocks/pattern-notes/block.json
+msgctxt "block title"
+msgid "Pattern Notes"
+msgstr "Notes de composition"
+
+#: blocks/pattern-notes/block.json
+msgctxt "block description"
+msgid "Notes on a library pattern: a translation not reviewed yet, and the credits of its photos."
+msgstr "Notes sur une composition de la bibliothèque : une traduction pas encore relue, et les crédits de ses photos."
+
+#: blocks/pattern-notes/block.json
+msgctxt "block keyword"
+msgid "credits"
+msgstr "crédits"
+
+#: blocks/pattern-notes/block.json
+msgctxt "block keyword"
+msgid "translation"
+msgstr "traduction"
+
+#: blocks/pattern-notes/block.json
+msgctxt "block keyword"
+msgid "photo"
+msgstr "photo"
+
+#: blocks/pattern-preview/block.json
+msgctxt "block title"
 msgid "Pattern Preview"
 msgstr "Aperçu de composition"
 
-#: build/blocks.js:1
-msgid "Large, with Wide and Phone (for a pattern’s page)"
-msgstr "Grand format, avec Large et Téléphone (pour la page d’une composition)"
-
-#: build/blocks.js:1
-msgid "Thumbnail (for a list of patterns)"
-msgstr "Miniature (pour une liste de compositions)"
-
-#: build/blocks.js:1
-msgid "Size"
-msgstr "Taille"
-
-#: build/blocks.js:1
-msgid "Preview"
-msgstr "Aperçu"
-
-#: includes/class-templates.php:298
-msgid "Your chosen patterns together, in the style you like. Change their order, remove some, then copy the header, the footer and the content into your own site."
-msgstr "Les compositions que vous avez choisies, réunies dans le style qui vous plaît. Changez leur ordre, retirez-en certaines, puis copiez l’entête, le pied de page et le contenu dans votre propre site."
-
-#: includes/class-templates.php:297 build/view.js:8
-msgid "Your selection"
-msgstr "Votre sélection"
-
-#: includes/class-templates.php:253
-msgid "Choose patterns, see them in the style you like, and copy them into your own site: they take your site’s colors and fonts."
-msgstr "Choisissez des compositions, voyez-les dans le style qui vous plaît et copiez-les dans votre propre site : elles prennent les couleurs et les polices de votre site."
-
-#: includes/class-templates.php:240
-msgid "No pattern matches these filters."
-msgstr "Aucune composition ne correspond à ces filtres."
-
-#: includes/class-templates.php:80
-msgid "A grid of the pattern library’s patterns, with their buttons."
-msgstr "Une grille des compositions de la bibliothèque, avec leurs boutons."
-
-#: includes/class-templates.php:79
-msgid "Pattern Library grid"
-msgstr "Grille de la bibliothèque de compositions"
-
-#: includes/class-templates.php:72
-msgid "A visitor’s selection: the chosen patterns together, to copy or download (Windrose Knotboard)."
-msgstr "La sélection de l’internaute : les compositions choisies réunies, à copier ou à télécharger (Windrose Knotboard)."
-
-#: includes/class-templates.php:71
-msgid "Pattern Library: selection"
-msgstr "Bibliothèque de compositions : sélection"
-
-#: includes/class-templates.php:63
-msgid "One pattern of the library, with its preview and its buttons (Windrose Knotboard)."
-msgstr "Une composition de la bibliothèque, avec son aperçu et ses boutons (Windrose Knotboard)."
-
-#: includes/class-templates.php:62
-msgid "Pattern Library: single pattern"
-msgstr "Bibliothèque de compositions : composition seule"
-
-#: includes/class-templates.php:55
-msgid "The pattern library: filters, the patterns and the selection bar (Windrose Knotboard)."
-msgstr "La bibliothèque de compositions : filtres, compositions et barre de sélection (Windrose Knotboard)."
-
-#: includes/class-rest.php:189
-msgid "The pattern library needs Windrose Livery 0.7 or later."
-msgstr "La bibliothèque de compositions nécessite Windrose Livery 0.7 ou une version ultérieure."
-
-#: includes/class-rest.php:180
-msgid "This style does not exist."
-msgstr "Ce style n’existe pas."
-
-#: includes/class-plugin.php:90
-msgid "Windrose Knotboard"
-msgstr "Windrose Knotboard"
-
-#: includes/class-plugin.php:89
-msgid "Copied patterns keep their pictures at this website’s address until the visitor uploads them into their own site’s Media Library: until then, their site and the browsers showing their pages load these pictures from this website, which receives the usual request details (IP address, browser)."
-msgstr "Les compositions copiées gardent leurs images à l’adresse de ce site jusqu’à ce que l’internaute les téléverse dans la médiathèque de son propre site : d’ici là, son site et les navigateurs qui affichent ses pages chargent ces images depuis ce site, qui reçoit les informations habituelles de la requête (adresse IP, navigateur)."
-
-#: includes/class-plugin.php:88
-msgid "To show the chosen patterns in a style, their list and the chosen style are sent to this website, which draws the preview with sample text and stores nothing. To limit how often one connection can ask for previews, a keyed hash of the visitor’s IP address (not the address itself) and a counter are kept for one hour (Windrose Livery). Copying and downloading happen in the visitor’s browser."
-msgstr "Pour afficher les compositions choisies dans un style, leur liste et le style choisi sont envoyés à ce site, qui génère l’aperçu avec un texte d’exemple et ne stocke rien. Pour limiter la fréquence à laquelle une même connexion peut demander des aperçus, une empreinte à clé de l’adresse IP de l’internaute (pas l’adresse elle-même) et un compteur sont conservés pendant une heure (Windrose Livery). La copie et le téléchargement ont lieu dans le navigateur de l’internaute."
-
-#: includes/class-plugin.php:87
-msgid "Where this website offers its pattern library, the patterns a visitor chooses and the style they pick for the previews are kept in their own browser (local storage), so they are still there on their next visit. This is not a cookie and it is never stored on this website."
-msgstr "Là où ce site propose sa bibliothèque de compositions, les compositions choisies par l’internaute et le style retenu pour les aperçus sont conservés dans son propre navigateur (stockage local), pour être toujours là lors de sa prochaine visite. Ce n’est pas un cookie et ce n’est jamais stocké sur ce site."
-
-#. translators: %s: pattern key
-#: includes/class-package.php:319
-msgid "Pattern %s holds a placeholder for a picture it does not list."
-msgstr "La composition %s contient un espace réservé pour une image qu’elle ne liste pas."
-
-#. translators: 1: pattern key, 2: a category, tag or picture name
-#: includes/class-package.php:310
-msgid "Pattern %1$s names %2$s, which the package does not describe."
-msgstr "La composition %1$s mentionne %2$s, que le paquet ne décrit pas."
-
-#. translators: 1: pattern key, 2: field name
-#: includes/class-package.php:304
-msgid "Pattern %1$s: %2$s must be a list."
-msgstr "Composition %1$s : %2$s doit être une liste."
-
-#. translators: %s: pattern key
-#: includes/class-package.php:293
-msgid "Pattern %s: its markup is damaged."
-msgstr "Composition %s : son balisage est endommagé."
-
-#. translators: %s: pattern key
-#: includes/class-package.php:288
-msgid "Pattern %s needs a kind (header, footer, section or page), a title, its file and reviewed (true or false)."
-msgstr "La composition %s nécessite un type (header, footer, section ou page), un titre, son fichier et reviewed (true ou false)."
-
-#. translators: %s: pattern key
-#: includes/class-package.php:280
-msgid "Pattern %s: its key is missing, misnamed or used twice."
-msgstr "Composition %s : sa clé est absente, mal nommée ou utilisée deux fois."
-
-#: includes/class-package.php:272
-msgid "knotboard.json lists no patterns."
-msgstr "knotboard.json ne liste aucune composition."
-
-#. translators: %s: picture name
-#: includes/class-package.php:236
-msgid "Picture %s is damaged or not the type its name says."
-msgstr "L’image %s est endommagée ou n’est pas du type qu’indique son nom."
-
-#. translators: %s: picture name
-#: includes/class-package.php:230
-msgid "Picture %s: its file is missing or misnamed."
-msgstr "Image %s : son fichier est absent ou mal nommé."
-
-#: includes/class-package.php:222
-msgid "knotboard.json: images must be an object."
-msgstr "knotboard.json : images doit être un objet."
-
-#: includes/class-package.php:150
-msgid "knotboard.json: categories and tags need keys and names."
-msgstr "knotboard.json : les catégories et les étiquettes nécessitent des clés et des noms."
-
-#: includes/class-package.php:143
-msgid "knotboard.json needs a pack name and a language (code and direction)."
-msgstr "knotboard.json nécessite un nom de pack et une langue (code et sens d’écriture)."
-
-#: includes/class-package.php:137
-msgid "This package was made for another version of Windrose Knotboard: update the plugin."
-msgstr "Ce paquet a été créé pour une autre version de Windrose Knotboard : mettez à jour l’extension."
-
-#: includes/class-package.php:134
-msgid "knotboard.json is not a pattern library package."
-msgstr "knotboard.json n’est pas un paquet de bibliothèque de compositions."
-
-#: includes/class-package.php:130
-msgid "knotboard.json is missing: this is not a pattern library package."
-msgstr "knotboard.json est absent : ce n’est pas un paquet de bibliothèque de compositions."
-
-#. translators: %s: a file name inside the zip
-#: includes/class-package.php:125
-msgid "%s is too large."
-msgstr "%s est trop volumineux."
-
-#. translators: %s: a file name inside the zip
-#: includes/class-package.php:119
-msgid "Unexpected file in the package: %s. Packages hold knotboard.json, patterns/*.html and images only."
-msgstr "Fichier inattendu dans le paquet : %s. Les paquets contiennent uniquement knotboard.json, patterns/*.html et des images."
-
-#: includes/class-package.php:108
-msgid "The zip file is damaged."
-msgstr "Le fichier zip est endommagé."
-
-#: includes/class-package.php:100
-msgid "The package has no files, or too many."
-msgstr "Le paquet ne contient aucun fichier, ou trop de fichiers."
-
-#: includes/class-package.php:81
-msgid "This is not a zip file."
-msgstr "Ce n’est pas un fichier zip."
-
-#: includes/class-package.php:77
-msgid "The file is empty, missing or larger than 64 MB."
-msgstr "Le fichier est vide, absent ou plus volumineux que 64 Mo."
-
-#: includes/class-package.php:73
-msgid "PHP’s zip extension is needed to read packages."
-msgstr "L’extension zip de PHP est nécessaire pour lire les paquets."
-
-#: includes/class-network.php:62
-msgid "When this is off, only network administrators do (Windrose Knotboard)."
-msgstr "Si cette option est désactivée, seules les personnes qui administrent le réseau la gèrent (Windrose Knotboard)."
-
-#: includes/class-network.php:60
-msgid "Site administrators manage their site’s pattern library"
-msgstr "Les personnes qui administrent un site gèrent la bibliothèque de compositions de leur site"
-
-#: includes/class-network.php:56
-msgid "Site administrators"
-msgstr "Administration des sites"
-
-#: includes/class-network.php:53
-msgid "Pattern library"
-msgstr "Bibliothèque de compositions"
-
-#: includes/class-importer.php:332
-msgid "What happens"
-msgstr "Ce qui se passe"
-
-#: includes/class-importer.php:332
-msgid "Pack"
-msgstr "Pack"
-
-#: includes/class-importer.php:300
-msgid "An uploaded package is missing."
-msgstr "Un paquet téléversé est manquant."
-
-#. translators: 1: file name, 2: reason
-#. translators: 1: file name, 2: what is wrong
-#: includes/class-importer.php:259 includes/class-package.php:347
-msgid "%1$s: %2$s"
-msgstr "%1$s : %2$s"
-
-#. translators: %s: file name
-#: includes/class-importer.php:246
-msgid "%s: not uploaded (a zip file of at most 64 MB is needed)."
-msgstr "%s : non téléversé (un fichier zip de 64 Mo au maximum est nécessaire)."
-
-#: includes/class-importer.php:207
-msgid "View the library"
-msgstr "Voir la bibliothèque"
-
-#: includes/class-importer.php:205
-msgid "Open the Pattern Library"
-msgstr "Ouvrir la Bibliothèque de compositions"
-
-#. translators: 1: created, 2: updated, 3: unchanged, 4: moved to drafts, 5:
-#. refused, 6: pictures added
-#: includes/class-importer.php:192
-msgid "Done: %1$d created, %2$d updated, %3$d unchanged, %4$d moved to drafts, %5$d refused; %6$d pictures added to the Media Library."
-msgstr "Terminé : %1$d créées, %2$d mises à jour, %3$d inchangées, %4$d passées en brouillon, %5$d refusées ; %6$d images ajoutées à la médiathèque."
-
-#: includes/class-importer.php:187
-msgid "Choose the packages again"
-msgstr "Choisir à nouveau les paquets"
-
-#: includes/class-importer.php:183
-msgid "No package to import: choose them again."
-msgstr "Aucun paquet à importer : choisissez-les à nouveau."
-
-#: includes/class-importer.php:167
-msgid "Cancel and choose other packages"
-msgstr "Annuler et choisir d’autres paquets"
-
-#: includes/class-importer.php:162
-msgid "They move to drafts (no longer offered; their revisions are kept)"
-msgstr "Elles passent en brouillon (elles ne sont plus proposées ; leurs révisions sont conservées)"
-
-#: includes/class-importer.php:161
-msgid "They stay published"
-msgstr "Elles restent publiées"
-
-#. translators: %d: number of patterns
-#: includes/class-importer.php:159
-msgid "%d published pattern is no longer in its pack. What should happen to it?"
-msgid_plural "%d published patterns are no longer in their pack. What should happen to them?"
-msgstr[0] "%d composition publiée n’est plus dans son pack. Que doit-elle devenir ?"
-msgstr[1] "%d compositions publiées ne sont plus dans leur pack. Que doivent-elles devenir ?"
-
-#: includes/class-importer.php:147
-msgid "Dry run: nothing has changed yet. This is what the import will do."
-msgstr "Simulation : rien n’a encore changé. Voici ce que fera l’importation."
-
-#: includes/class-importer.php:143
-msgid "Choose other packages"
-msgstr "Choisir d’autres paquets"
-
-#: includes/class-importer.php:120
-msgid "Upload and check"
-msgstr "Téléverser et vérifier"
-
-#. translators: %s: largest file size, for example 64 MB
-#: includes/class-importer.php:119
-msgid "At most %s per package."
-msgstr "%s au maximum par paquet."
-
-#: includes/class-importer.php:115
-msgid "Packages"
-msgstr "Paquets"
-
-#: includes/class-importer.php:109
-msgid "Choose one or more pattern library packages (zip files, one pack in one language each). Nothing changes yet: the next step shows what the import would do."
-msgstr "Choisissez un ou plusieurs paquets de bibliothèque de compositions (fichiers zip, chacun contenant un pack dans une langue). Rien ne change encore : l’étape suivante montre ce que ferait l’importation."
-
-#: includes/class-importer.php:87
-msgid "You are not allowed to import patterns into the Pattern Library on this site."
-msgstr "Vous n’avez pas le droit d’importer des compositions dans la Bibliothèque de compositions sur ce site."
-
-#: includes/class-importer.php:67 includes/class-importer.php:165
-msgid "Import"
-msgstr "Importer"
-
-#: includes/class-importer.php:67 includes/class-importer.php:85
-msgid "Import into the Pattern Library"
-msgstr "Importer dans la Bibliothèque de compositions"
-
-#: includes/class-importer.php:56
-msgid "Patterns for the Pattern Library from a package (zip), with their pictures, kinds, categories, tags and language (Windrose Knotboard)."
-msgstr "Compositions pour la Bibliothèque de compositions à partir d’un paquet (zip), avec leurs images, types, catégories, étiquettes et langue (Windrose Knotboard)."
-
-#: includes/class-importer.php:55
-msgid "Pattern library package"
-msgstr "Paquet de bibliothèque de compositions"
-
-#: includes/class-import.php:565
-msgid "Stays published"
-msgstr "Reste publiée"
-
-#: includes/class-import.php:564
-msgid "Moved to drafts"
-msgstr "Passée en brouillon"
-
-#: includes/class-import.php:563
-msgid "Refused"
-msgstr "Refusée"
-
-#: includes/class-import.php:562
-msgid "No longer in its pack"
-msgstr "N’est plus dans son pack"
-
-#: includes/class-import.php:561
-msgid "Edited on this site, will be replaced"
-msgstr "Modifiée sur ce site, sera remplacée"
-
-#: includes/class-import.php:560
-msgid "Unchanged"
-msgstr "Inchangée"
-
-#: includes/class-import.php:559
-msgid "Changed"
-msgstr "Modifiée"
-
-#: includes/class-import.php:558
-msgid "New"
-msgstr "Nouvelle"
-
-#: includes/class-import.php:502
-msgid "A picture could not be written to a temporary file."
-msgstr "Une image n’a pas pu être écrite dans un fichier temporaire."
-
-#: includes/class-import.php:330 includes/class-import.php:412
-msgid "The site’s content filter would change this pattern, so it is not imported."
-msgstr "Le filtre de contenu du site modifierait cette composition : elle n’est donc pas importée."
-
-#: includes/class-import.php:326
-msgid "Content outside blocks: it would become a Classic block."
-msgstr "Contenu hors des blocs : il deviendrait un bloc Classique."
-
-#: includes/class-import.php:140
-msgid "Patterns no longer in their pack either stay published or move to drafts."
-msgstr "Les compositions qui ne sont plus dans leur pack restent publiées ou passent en brouillon."
-
-#: includes/class-import.php:137
-msgid "Some patterns are no longer in their pack: choose whether they stay published or move to drafts."
-msgstr "Certaines compositions ne sont plus dans leur pack : choisissez si elles restent publiées ou passent en brouillon."
-
-#. translators: %s: pack name.
-#: includes/class-import.php:96
-msgid "This key belongs to the pack %s on this site."
-msgstr "Cette clé appartient au pack %s sur ce site."
-
-#: includes/class-import.php:82
-msgid "This pattern is in two of the packages chosen."
-msgstr "Cette composition se trouve dans deux des paquets choisis."
-
-#: includes/class-content.php:542
-msgid "The library’s address, for example designs. Empty: patterns, in the site’s language (Windrose Knotboard)."
-msgstr "L’adresse de la bibliothèque, par exemple designs. Vide : compositions, dans la langue du site (Windrose Knotboard)."
-
-#: includes/class-content.php:523
-msgid "Pattern library base"
-msgstr "Préfixe de la bibliothèque de compositions"
-
-#: includes/class-content.php:452 includes/class-render.php:89
-msgid "(no title)"
-msgstr "(sans titre)"
-
-#: includes/class-content.php:371
-msgid "Pages"
-msgstr "Pages"
-
-#: includes/class-content.php:370
-msgid "Sections"
-msgstr "Sections"
-
-#: includes/class-content.php:369
-msgid "Footers"
-msgstr "Pieds de page"
-
-#: includes/class-content.php:368
-msgid "Headers"
-msgstr "Entêtes"
-
-#: includes/class-content.php:357
-msgid "Page"
-msgstr "Page"
-
-#: includes/class-content.php:356
-msgid "Section"
-msgstr "Section"
-
-#: includes/class-content.php:355 build/view.js:12
-msgid "Footer"
-msgstr "Pied de page"
-
-#: includes/class-content.php:354 build/view.js:12
-msgid "Header"
-msgstr "Entête"
-
-#: includes/class-content.php:233
-msgid "The language code, for example fr or pt-br."
-msgstr "Le code de la langue, par exemple fr ou pt-br."
-
-#: includes/class-content.php:232
-msgid "The language’s own name, for example Français."
-msgstr "Le nom de la langue dans cette langue, par exemple Français."
-
-#: includes/class-content.php:231
-msgid "Languages"
-msgstr "Langues"
-
-#: includes/class-content.php:230
-msgid "Pattern language"
-msgstr "Langue de composition"
-
-#: includes/class-content.php:229
-msgid "Pattern languages"
-msgstr "Langues de compositions"
-
-#: includes/class-content.php:217
-msgid "Pattern tag"
-msgstr "Étiquette de composition"
-
-#: includes/class-content.php:216
-msgid "Pattern tags"
-msgstr "Étiquettes de compositions"
-
-#: includes/class-content.php:205
-msgid "Categories"
-msgstr "Catégories"
-
-#: includes/class-content.php:204
-msgid "Pattern category"
-msgstr "Catégorie de composition"
-
-#: includes/class-content.php:203
-msgid "Pattern categories"
-msgstr "Catégories de compositions"
-
-#: includes/class-content.php:184
-msgid "Kinds"
-msgstr "Types"
-
-#: includes/class-content.php:150
-msgid "Patterns this site offers visitors in its pattern library, to copy into their own sites."
-msgstr "Compositions que ce site propose aux internautes dans sa bibliothèque de compositions, à copier dans leurs propres sites."
-
-#: includes/class-content.php:148
-msgid "Pattern Link"
-msgstr "Lien de la composition"
-
-#: includes/class-content.php:147
-msgid "Pattern scheduled."
-msgstr "Composition planifiée."
-
-#: includes/class-content.php:146
-msgid "Pattern reverted to draft."
-msgstr "Composition basculée en brouillon."
-
-#: includes/class-content.php:145
-msgid "Pattern updated."
-msgstr "Composition mise à jour."
-
-#: includes/class-content.php:144
-msgid "Pattern published."
-msgstr "Composition publiée."
-
-#: includes/class-content.php:142
-msgid "All Patterns"
-msgstr "Toutes les compositions"
-
-#: includes/class-content.php:141
-msgid "No patterns found in Trash."
-msgstr "Aucune composition trouvée dans la corbeille."
-
-#: includes/class-content.php:140
-msgid "No patterns found."
-msgstr "Aucune composition trouvée."
-
-#: includes/class-content.php:139
-msgid "Search Patterns"
-msgstr "Rechercher des compositions"
-
-#: includes/class-content.php:138
-msgid "View Patterns"
-msgstr "Afficher les compositions"
-
-#: includes/class-content.php:137
-msgid "View Pattern"
-msgstr "Afficher la composition"
-
-#: includes/class-content.php:136
-msgid "New Pattern"
-msgstr "Nouvelle composition"
-
-#: includes/class-content.php:135
-msgid "Edit Pattern"
-msgstr "Modifier la composition"
-
-#: includes/class-content.php:133 includes/class-content.php:134
-msgid "Add Pattern"
-msgstr "Ajouter une composition"
-
-#: includes/class-content.php:132 includes/class-content.php:143
-#: includes/class-templates.php:54
-msgid "Pattern Library"
-msgstr "Bibliothèque de compositions"
-
-#: includes/class-content.php:131 includes/class-importer.php:332
-msgid "Pattern"
-msgstr "Composition"
-
-#: includes/class-content.php:130 includes/class-templates.php:252
-msgid "Patterns"
-msgstr "Compositions"
-
-#: includes/class-content.php:88 includes/class-content.php:541
-msgctxt "address base of the pattern library"
-msgid "patterns"
-msgstr "compositions"
-
-#. translators: %s: photographer's name
-#: includes/class-blocks.php:847
-msgid "Photo: %s"
-msgstr "Photo : %s"
-
-#. translators: 1: photographer's name, 2: license, for example CC0 1.0
-#: includes/class-blocks.php:844
-msgid "Photo: %1$s, %2$s"
-msgstr "Photo : %1$s, %2$s"
-
-#: includes/class-blocks.php:829
-msgid "Translation not reviewed yet"
-msgstr "Traduction pas encore relue"
-
-#: includes/class-blocks.php:809
-msgid "Back to all patterns"
-msgstr "Retour à toutes les compositions"
-
-#: includes/class-blocks.php:795
-msgid "Your selection needs JavaScript."
-msgstr "Votre sélection nécessite JavaScript."
-
-#: includes/class-blocks.php:794
-msgid "Loading your selection…"
-msgstr "Chargement de votre sélection…"
-
-#: includes/class-blocks.php:781 build/view.js:16
-msgid "Clear"
-msgstr "Effacer"
-
-#: includes/class-blocks.php:780
-msgid "(opens in a new tab)"
-msgstr "(ouvre un nouvel onglet)"
-
-#: includes/class-blocks.php:779
-msgid "See selection"
-msgstr "Voir la sélection"
-
-#: includes/class-blocks.php:720
-msgid "Preview style"
-msgstr "Style d’aperçu"
-
-#: includes/class-blocks.php:717
-msgid "Preview style:"
-msgstr "Style d’aperçu :"
-
-#: includes/class-blocks.php:710
-msgid "Make your own style with Style Mermaid"
-msgstr "Créez votre propre style avec Style Mermaid"
-
-#: includes/class-blocks.php:637
-msgid "Search"
-msgstr "Rechercher"
-
-#: includes/class-blocks.php:624
-msgid "Search patterns"
-msgstr "Rechercher des compositions"
-
-#. translators: 1: a filter's name (Tags), 2: how many values are chosen
-#: includes/class-blocks.php:551 build/view.js:15
-msgid "%1$s (%2$d)"
-msgstr "%1$s (%2$d)"
-
-#. translators: %d: number of patterns
-#: includes/class-blocks.php:543
-msgid "%d pattern"
-msgid_plural "%d patterns"
-msgstr[0] "%d composition"
-msgstr[1] "%d compositions"
-
-#: includes/class-blocks.php:503 includes/class-blocks.php:572
-#: build/blocks.js:1
-msgid "Filter"
-msgstr "Filtrer"
-
-#: includes/class-blocks.php:496
-msgid "Clear filters"
-msgstr "Effacer les filtres"
-
-#: includes/class-blocks.php:493
-msgid "Active filters"
-msgstr "Filtres actifs"
-
-#. translators: %s: the words searched
-#: includes/class-blocks.php:484
-msgid "Remove the search %s"
-msgstr "Retirer la recherche %s"
-
-#. translators: %s: a filter's value, for example restaurant
-#: includes/class-blocks.php:467
-msgid "Remove the filter %s"
-msgstr "Retirer le filtre %s"
-
-#: includes/class-blocks.php:436
-msgid "All languages"
-msgstr "Toutes les langues"
-
-#: includes/class-blocks.php:436
-msgid "Filter by language"
-msgstr "Filtrer par langue"
-
-#: includes/class-blocks.php:436 includes/class-importer.php:332
-msgid "Language"
-msgstr "Langue"
-
-#: includes/class-blocks.php:435
-msgid "All tags"
-msgstr "Toutes les étiquettes"
-
-#: includes/class-blocks.php:435
-msgid "Filter by tag"
-msgstr "Filtrer par étiquette"
-
-#: includes/class-blocks.php:435 includes/class-content.php:218
-msgid "Tags"
-msgstr "Étiquettes"
-
-#: includes/class-blocks.php:434
-msgid "All categories"
-msgstr "Toutes les catégories"
-
-#: includes/class-blocks.php:434
-msgid "Filter by category"
-msgstr "Filtrer par catégorie"
-
-#: includes/class-blocks.php:434
-msgid "Category"
-msgstr "Catégorie"
-
-#: includes/class-blocks.php:433
-msgid "All kinds"
-msgstr "Tous les types"
-
-#: includes/class-blocks.php:433
-msgid "Filter by kind"
-msgstr "Filtrer par type"
-
-#: includes/class-blocks.php:433 includes/class-content.php:185
-msgid "Kind"
-msgstr "Type"
-
-#: includes/class-blocks.php:264 build/blocks.js:1
-msgid "View code"
-msgstr "Voir le code"
-
-#: includes/class-blocks.php:261 build/blocks.js:1 build/view.js:3
-msgid "Add to selection"
-msgstr "Ajouter à la sélection"
-
-#: includes/class-blocks.php:258 build/blocks.js:1
-msgid "Copy pattern"
-msgstr "Copier la composition"
-
-#: includes/class-blocks.php:237
-msgid "Drawing the preview…"
-msgstr "Génération de l’aperçu…"
-
-#: includes/class-blocks.php:223 build/view.js:8
-msgid "Phone"
-msgstr "Téléphone"
-
-#: includes/class-blocks.php:222 build/view.js:8
-msgid "Wide"
-msgstr "Large"
-
-#: includes/class-blocks.php:221 build/view.js:8
-msgid "Preview width"
-msgstr "Largeur de l’aperçu"
-
-#: common/includes/class-updater.php:726
-msgid "Windrose no longer uses a GitHub token: update Windrose Helm."
-msgstr "Windrose n’utilise plus de jeton GitHub : mettez à jour Windrose Helm."
-
-#: common/includes/class-updater.php:597
-msgid "The update package does not have the expected folder. Update stopped."
-msgstr "Le paquet de mise à jour ne contient pas le dossier attendu. Mise à jour interrompue."
-
-#: common/includes/class-updater.php:594
-msgid "The update package does not match its published checksum. Update stopped."
-msgstr "Le paquet de mise à jour ne correspond pas à sa somme de contrôle publiée. Mise à jour interrompue."
-
-#: common/includes/class-updater.php:539
-msgid "The downloaded file does not match its published checksum. Download stopped."
-msgstr "Le fichier téléchargé ne correspond pas à sa somme de contrôle publiée. Téléchargement interrompu."
-
-#: common/includes/class-updater.php:531
-msgid "The file on GitHub is larger than expected. Download stopped."
-msgstr "Le fichier sur GitHub est plus volumineux que prévu. Téléchargement interrompu."
-
-#: common/includes/class-updater.php:528
-msgid "GitHub has no release with this file."
-msgstr "GitHub n’a aucune version publiée contenant ce fichier."
-
-#: common/includes/class-updater.php:507
-msgid "The file could not be downloaded from GitHub."
-msgstr "Le fichier n’a pas pu être téléchargé depuis GitHub."
-
-#: common/includes/class-updater.php:505
-msgid "This file name or release is not valid."
-msgstr "Ce nom de fichier ou cette version publiée n’est pas valide."
-
-#: common/includes/class-updater.php:423
-msgid "The update package could not be downloaded from GitHub."
-msgstr "Le paquet de mise à jour n’a pas pu être téléchargé depuis GitHub."
-
-#: common/includes/class-updater.php:338
-msgid "This update package is not the latest release of the plugin. Check for updates again."
-msgstr "Ce paquet de mise à jour n’est pas la dernière version publiée de l’extension. Vérifiez à nouveau les mises à jour."
-
-#: common/includes/class-updater.php:330
-msgid "This update package belongs to another plugin. Update stopped."
-msgstr "Ce paquet de mise à jour appartient à une autre extension. Mise à jour interrompue."
-
-#. Author URI of the plugin
-#: windrose-knotboard.php:11
-msgid "https://patriciabt.com"
-msgstr "https://patriciabt.com"
-
-#. Author of the plugin
-#: windrose-knotboard.php:10
-msgid "Patricia BT"
-msgstr "Patricia BT"
-
-#. Description of the plugin
-#: windrose-knotboard.php:5
-msgid "A pattern library on your site: visitors filter and search your library patterns, see them in a style of their choice, copy one, or build a selection (header, footer, content) and copy or download it for their own site. Built from templates you can change in the Site Editor."
-msgstr "Une bibliothèque de compositions sur votre site : les internautes filtrent et recherchent les compositions de votre bibliothèque, les voient dans le style de leur choix, en copient une, ou constituent une sélection (entête, pied de page, contenu) à copier ou à télécharger pour leur propre site. Construite à partir de modèles que vous pouvez modifier dans l’éditeur de site."
-
-#. Plugin URI of the plugin
-#: windrose-knotboard.php:4
-msgid "https://www.webpresencecare.com/plugins"
-msgstr "https://www.webpresencecare.com/plugins"
-
-#. Plugin Name of the plugin
-#: windrose-knotboard.php:3
-msgid "Windrose Knotboard - Pattern Library"
-msgstr "Windrose Knotboard - Bibliothèque de compositions"
+#: blocks/pattern-preview/block.json
+msgctxt "block description"
+msgid "A library pattern drawn in the visitor's chosen style: a thumbnail in a Query Loop, or large on a pattern's page."
+msgstr "Une composition de la bibliothèque générée dans le style choisi par l’internaute : une miniature dans une boucle de requête, ou en grand sur la page d’une composition."
+
+#: blocks/pattern-preview/block.json
+msgctxt "block keyword"
+msgid "pattern"
+msgstr "composition"
+
+#: blocks/pattern-preview/block.json blocks/pattern-style/block.json
+msgctxt "block keyword"
+msgid "preview"
+msgstr "aperçu"
+
+#: blocks/pattern-preview/block.json
+msgctxt "block keyword"
+msgid "thumbnail"
+msgstr "miniature"
+
+#: blocks/pattern-search/block.json
+msgctxt "block title"
+msgid "Pattern Search"
+msgstr "Recherche de compositions"
+
+#: blocks/pattern-search/block.json
+msgctxt "block description"
+msgid "A search field for the pattern library."
+msgstr "Un champ de recherche pour la bibliothèque de compositions."
+
+#: blocks/pattern-selection-bar/block.json
+msgctxt "block title"
+msgid "Pattern Selection Bar"
+msgstr "Barre de sélection de compositions"
+
+#: blocks/pattern-selection-bar/block.json
+msgctxt "block description"
+msgid "How many patterns the visitor chose, with See selection (opens in a new tab)."
+msgstr "Le nombre de compositions choisies par l’internaute, avec Voir la sélection (ouvre un nouvel onglet)."
+
+#: blocks/pattern-selection/block.json
+msgctxt "block title"
+msgid "Pattern Selection"
+msgstr "Sélection de compositions"
+
+#: blocks/pattern-selection/block.json
+msgctxt "block description"
+msgid "The visitor's chosen patterns: order, remove, copy the header, the footer and the content, download, and a preview of them together."
+msgstr "Les compositions choisies par l’internaute : ordre, retrait, copie de l’entête, du pied de page et du contenu, téléchargement, et un aperçu de l’ensemble."
+
+#: blocks/pattern-style/block.json
+msgctxt "block title"
+msgid "Pattern Preview Style"
+msgstr "Style d’aperçu des compositions"
+
+#: blocks/pattern-style/block.json
+msgctxt "block description"
+msgid "Lets visitors choose the style the pattern previews use (Windrose Livery's ready styles)."
+msgstr "Permet aux internautes de choisir le style utilisé par les aperçus des compositions (les styles prêts à l’emploi de Windrose Livery)."
+
+#: blocks/pattern-style/block.json
+msgctxt "block keyword"
+msgid "style"
+msgstr "style"

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T09:52:58+01:00\n"
-"Project-Id-Version: Windrose Knotboard - Pattern Library 0.2.11\n"
+"POT-Creation-Date: 2026-12-26T13:26:24+01:00\n"
+"Project-Id-Version: Windrose Knotboard - Pattern Library 0.2.12\n"
 "Report-Msgid-Bugs-To: https://github.com/webpresencecare/windrose-knotboard/issues\n"
 "X-Domain: windrose-knotboard\n"
 "X-Generator: WP-CLI 3.1.0-alpha-909b036\n"
@@ -616,8 +616,7 @@ msgstr ""
 msgid "%s: not uploaded (a zip file of at most 64 MB is needed)."
 msgstr ""
 
-#. translators: 1: file name, 2: reason
-#. translators: 1: file name, 2: what is wrong
+#. translators: 1: file name, 2: why the file cannot be used.
 #: includes/class-importer.php:259
 #: includes/class-package.php:347
 #, php-format
