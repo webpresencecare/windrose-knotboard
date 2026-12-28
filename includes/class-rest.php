@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Rest {
 
-	public const NAMESPACE = 'windrose-knotboard/v1';
+	public const REST_NAMESPACE = 'windrose-knotboard/v1';
 
 	/** At most this many patterns in one copy. */
 	public const MAX_COPY = 60;
@@ -49,7 +49,7 @@ final class Rest {
 	 */
 	public static function routes(): void {
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/copy',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -65,7 +65,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/styles',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -74,7 +74,7 @@ final class Rest {
 			)
 		);
 		register_rest_route(
-			self::NAMESPACE,
+			self::REST_NAMESPACE,
 			'/styles/(?P<slug>[a-z0-9-]{1,60})',
 			array(
 				'methods'             => WP_REST_Server::READABLE,

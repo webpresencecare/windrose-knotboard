@@ -155,7 +155,7 @@ final class Blocks {
 		}
 		$data = array(
 			'site'      => get_current_blog_id(),
-			'rest'      => esc_url_raw( get_rest_url( null, Rest::NAMESPACE ) ),
+			'rest'      => esc_url_raw( get_rest_url( null, Rest::REST_NAMESPACE ) ),
 			'render'    => Plugin::has_livery() ? esc_url_raw( \Windrose\Livery\Patterns::render_url() ) : '',
 			'source'    => Render::SOURCE,
 			'style'     => 'ipsum',

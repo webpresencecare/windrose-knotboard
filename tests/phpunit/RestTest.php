@@ -21,7 +21,7 @@ class RestTest extends Knotboard_TestCase {
 	 */
 	private function get( string $path, array $query = array() ): WP_REST_Response {
 		wp_set_current_user( 0 );
-		$request = new WP_REST_Request( 'GET', '/' . Rest::NAMESPACE . $path );
+		$request = new WP_REST_Request( 'GET', '/' . Rest::REST_NAMESPACE . $path );
 		$request->set_query_params( $query );
 		return rest_do_request( $request );
 	}
